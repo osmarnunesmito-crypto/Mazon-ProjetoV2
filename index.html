@@ -1,0 +1,3026 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<meta name="theme-color" content="#07132b" />
+<title>MAZON | Instituto Mazon — Gestão Socioassistencial</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'><circle cx='250' cy='250' r='210' fill='none' stroke='%23FFD700' stroke-width='26'/><g fill='%23FFD700'><circle cx='160' cy='180' r='22'/><path d='M135 220 C 135 210, 150 205, 160 215 C 170 205, 185 210, 185 220 L 195 280 L 125 280 Z'/><circle cx='250' cy='160' r='28'/><path d='M215 210 C 215 195, 235 190, 250 205 C 265 190, 285 195, 285 210 L 305 300 C 305 300, 275 315, 250 280 C 225 315, 195 300, 195 300 Z'/><circle cx='340' cy='180' r='22'/><path d='M315 220 C 315 210, 330 205, 340 215 C 350 205, 365 210, 365 220 L 375 280 L 305 280 Z'/></g></svg>" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<style>
+:root {
+  --azul-abissal: #061126;
+  --azul-profundo: #0b1e42;
+  --azul-royal: #143673;
+  --azul-brilho: #1e4fa3;
+  --dourado: #FFD700;
+  --dourado-medio: #e6be00;
+  --dourado-escuro: #b89600;
+  --dourado-suave: rgba(255, 215, 0, 0.14);
+  --grad-azul: linear-gradient(135deg, #061126 0%, #0d2452 55%, #163b80 100%);
+  --grad-dourado: linear-gradient(135deg, #FFD700 0%, #d4af37 100%);
+  --vermelho: #ef4444;
+  --vermelho-escuro: #b91c1c;
+  --sucesso: #10b981;
+  --aviso: #f59e0b;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --transicao: .22s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* MODO ESCURO (PADRÃO - AZUL PROFUNDO + BRANCO + DOURADO) */
+[data-theme="dark"] {
+  --bg-body: radial-gradient(circle at top right, #0e2654 0%, #061126 65%);
+  --bg-card: rgba(11, 30, 66, 0.88);
+  --bg-card-alt: rgba(16, 41, 88, 0.65);
+  --bg-input: #081733;
+  --bg-table-th: linear-gradient(90deg, #0d2452 0%, #143673 100%);
+  --bg-table-hover: rgba(255, 215, 0, 0.08);
+  --border-color: rgba(255, 215, 0, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --text-main: #ffffff;
+  --text-muted: #cbd5e1;
+  --text-accent: #FFD700;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --donut-center: #0b1e42;
+}
+
+/* MODO CLARO (AZUL PROFUNDO + BRANCO + DOURADO) */
+[data-theme="light"] {
+  --bg-body: linear-gradient(180deg, #eef3fb 0%, #e1eaf8 100%);
+  --bg-card: #ffffff;
+  --bg-card-alt: #f4f7fd;
+  --bg-input: #f8faff;
+  --bg-table-th: linear-gradient(90deg, #0b1e42 0%, #143673 100%);
+  --bg-table-hover: rgba(20, 54, 115, 0.06);
+  --border-color: rgba(20, 54, 115, 0.18);
+  --border-subtle: #dbe4f3;
+  --text-main: #0b1e42;
+  --text-muted: #475569;
+  --text-accent: #9a7b00;
+  --shadow-card: 0 6px 20px rgba(11, 30, 66, 0.08);
+  --donut-center: #ffffff;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; min-height: 100vh; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', Arial, sans-serif;
+  background: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.5;
+  font-size: 15px;
+  transition: background var(--transicao), color var(--transicao);
+}
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--dourado); outline-offset: 2px; border-radius: 4px; }
+
+/* CABEÇALHO */
+header {
+  background: var(--grad-azul);
+  color: #ffffff;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  border-bottom: 2px solid var(--dourado);
+  flex-wrap: wrap;
+}
+header .logo {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+  background: #ffffff;
+  border: 2px solid var(--dourado);
+  border-radius: 50%;
+  padding: 3px;
+}
+header .brand { flex: 1; min-width: 200px; }
+header h1 {
+  font-size: 1.18rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: .4px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header h1 .badge-inst {
+  background: var(--grad-dourado);
+  color: var(--azul-abissal);
+  font-size: .65rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 12px;
+  letter-spacing: 1px;
+}
+header small { display: block; font-size: .74rem; color: #e2e8f0; margin-top: 3px; }
+.header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+#syncStatus {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: .74rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#syncStatus.offline {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+#perfilBadge {
+  background: var(--dourado-suave);
+  color: var(--dourado);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: .76rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-header {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all var(--transicao);
+}
+.btn-header:hover { background: var(--dourado); color: var(--azul-abissal); border-color: var(--dourado); }
+.btn-sair:hover { background: var(--vermelho); color: #ffffff; border-color: var(--vermelho); }
+
+/* NAVEGAÇÃO */
+nav {
+  display: flex;
+  background: linear-gradient(90deg, #081733 0%, #0f295c 100%);
+  overflow-x: auto;
+  position: sticky;
+  top: 88px;
+  z-index: 40;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+nav::-webkit-scrollbar { height: 4px; }
+nav::-webkit-scrollbar-thumb { background: var(--dourado); border-radius: 2px; }
+nav button {
+  flex: 0 0 auto;
+  min-width: 130px;
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  padding: 14px 18px;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transicao);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-bottom: 3px solid transparent;
+}
+nav button i { color: var(--dourado); font-size: .95rem; }
+nav button:hover { background: rgba(255, 215, 0, 0.08); color: #ffffff; }
+nav button.active {
+  background: linear-gradient(180deg, rgba(255, 215, 0, 0.14) 0%, rgba(255, 215, 0, 0.03) 100%);
+  color: var(--dourado);
+  font-weight: 800;
+  border-bottom-color: var(--dourado);
+}
+
+/* CONTEÚDO PRINCIPAL */
+main { padding: 20px 16px 85px; max-width: 1300px; margin: 0 auto; }
+.view { display: none; animation: fadeIn .25s ease; }
+.view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* CARDS */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+}
+.card h2 {
+  margin: 0 0 18px;
+  font-size: 1.06rem;
+  color: var(--text-accent);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  letter-spacing: .3px;
+}
+.card h2 i { color: var(--dourado); }
+
+/* FORMULÁRIOS */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: .76rem; font-weight: 700; color: var(--text-muted); letter-spacing: .3px; }
+.field label .req { color: var(--dourado); margin-left: 2px; }
+.field input, .field select, .field textarea {
+  padding: 11px 13px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: .92rem;
+  width: 100%;
+  background: var(--bg-input);
+  color: var(--text-main);
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--dourado);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.18);
+}
+.banco-row { display: flex; gap: 8px; align-items: stretch; }
+.banco-row select { flex: 1; }
+.btn-icon-add {
+  padding: 0 14px;
+  background: var(--grad-dourado);
+  color: var(--azul-abissal);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  transition: transform var(--transicao), filter var(--transicao);
+}
+.btn-icon-add:hover { filter: brightness(1.08); }
+
+/* CÂMERA DO BENEFICIÁRIO & SCANNER DE DOCUMENTOS */
+.media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 16px; }
+.media-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.media-box-title {
+  font-size: .84rem;
+  font-weight: 800;
+  color: var(--text-accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.media-box-desc {
+  font-size: .78rem;
+  color: var(--text-muted);
+  margin: -6px 0 0;
+}
+.foto-beneficiario-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.foto-beneficiario-preview {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  border: 2.5px solid var(--dourado);
+  background: var(--bg-card-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.foto-beneficiario-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.foto-beneficiario-preview img.has-img { display: block; }
+.foto-beneficiario-placeholder {
+  font-size: 2.4rem;
+  color: var(--text-muted);
+}
+.foto-beneficiario-placeholder.hidden { display: none; }
+.media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.doc-scan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.doc-scan-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-alt);
+  font-size: .8rem;
+}
+.doc-scan-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.doc-scan-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+  background: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dourado);
+}
+.doc-scan-nome {
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doc-scan-meta {
+  font-size: .7rem;
+  color: var(--text-muted);
+}
+.doc-scan-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.detalhe-foto-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+}
+.detalhe-foto-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--dourado);
+}
+.detalhe-docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+}
+.detalhe-doc-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.detalhe-doc-card img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.detalhe-doc-pdf {
+  width: 100%;
+  height: 110px;
+  border-radius: 6px;
+  background: var(--bg-card-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--dourado);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+/* ACORDEÃO DO FORMULÁRIO */
+details.form-section {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: var(--bg-card-alt);
+}
+details.form-section > summary {
+  padding: 14px 18px;
+  cursor: pointer;
+  background: linear-gradient(90deg, rgba(20, 54, 115, 0.35) 0%, rgba(11, 30, 66, 0.15) 100%);
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  user-select: none;
+  border-left: 4px solid var(--dourado);
+}
+details.form-section > summary i { color: var(--dourado); width: 18px; text-align: center; }
+details.form-section > summary::-webkit-details-marker { display: none; }
+details.form-section > summary:hover { background: rgba(255, 215, 0, 0.10); }
+details.form-section > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--dourado);
+  border-bottom: 2px solid var(--dourado);
+  transform: rotate(-45deg);
+  transition: transform var(--transicao);
+  margin-left: auto;
+}
+details.form-section[open] > summary::after { transform: rotate(45deg); }
+details.form-section .section-body { padding: 16px 18px; }
+
+/* BOTÕES */
+.btn {
+  padding: 11px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: .88rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all var(--transicao);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  line-height: 1.2;
+}
+.btn-sm { padding: 7px 12px; font-size: .78rem; }
+.btn:active { transform: scale(.97); }
+.btn-primary {
+  background: var(--grad-dourado);
+  color: var(--azul-abissal);
+  box-shadow: 0 4px 14px rgba(255, 215, 0, 0.25);
+}
+.btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--bg-card-alt);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+.btn-secondary:hover { border-color: var(--dourado); color: var(--text-accent); }
+.btn-danger { background: var(--vermelho); color: #ffffff; }
+.btn-danger:hover { background: var(--vermelho-escuro); }
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--dourado);
+  color: var(--text-accent);
+}
+.btn-outline:hover { background: var(--grad-dourado); color: var(--azul-abissal); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+/* TABELAS */
+table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+th, td { padding: 12px 11px; border-bottom: 1px solid var(--border-subtle); text-align: left; white-space: nowrap; }
+th {
+  background: var(--bg-table-th);
+  color: var(--dourado);
+  font-weight: 800;
+  position: sticky;
+  top: 0;
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  z-index: 2;
+}
+tbody tr:hover { background: var(--bg-table-hover); }
+.table-wrap { overflow: auto; max-height: 62vh; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
+
+/* BADGES */
+.badge { padding: 4px 10px; border-radius: 12px; font-size: .72rem; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 5px; }
+.badge-ativo { background: linear-gradient(135deg, #143673, #1e4fa3); border: 1px solid rgba(255, 215, 0, 0.35); color: #FFD700; }
+.badge-falta { background: var(--vermelho); }
+.badge-presente { background: var(--sucesso); }
+.badge-pendente { background: var(--aviso); color: #061126; }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.kpi {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--dourado);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+  position: relative;
+  overflow: hidden;
+}
+.kpi::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  width: 84px;
+  height: 84px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.18) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.kpi:hover { transform: translateY(-3px); border-color: var(--dourado); }
+.kpi .num { font-size: 1.7rem; font-weight: 900; color: var(--text-accent); line-height: 1.1; position: relative; z-index: 1; }
+.kpi .lbl { font-size: .72rem; color: var(--text-muted); margin-top: 7px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; position: relative; z-index: 1; }
+
+/* GRÁFICOS */
+.bar-list { display: flex; flex-direction: column; gap: 11px; }
+.bar-row { display: flex; align-items: center; gap: 12px; font-size: .85rem; }
+.bar-row .name { width: 165px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--text-main); }
+.bar-track { flex: 1; background: var(--bg-input); border-radius: 8px; height: 16px; overflow: hidden; border: 1px solid var(--border-subtle); }
+.bar-fill { background: var(--grad-dourado); height: 100%; border-radius: 8px; transition: width .6s ease; }
+.bar-val { width: 105px; text-align: right; font-weight: 800; flex-shrink: 0; color: var(--text-accent); }
+
+.search-row { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.search-row input, .search-row select {
+  flex: 1;
+  min-width: 170px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: .9rem;
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+.search-row input:focus, .search-row select:focus { outline: none; border-color: var(--dourado); }
+
+/* TELA DE LOGIN */
+#loginOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: radial-gradient(circle at center, #143673 0%, #061126 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-card {
+  background: rgba(11, 30, 66, 0.95);
+  border: 1.5px solid var(--dourado);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px 30px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+}
+.login-card .logo-lg {
+  width: 135px;
+  height: 135px;
+  margin: 0 auto 14px;
+  display: block;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 6px;
+  border: 3px solid var(--dourado);
+}
+.login-card h2 { color: var(--dourado); margin: 0 0 6px; font-size: 1.25rem; font-weight: 800; }
+.login-card p { font-size: .85rem; color: #cbd5e1; margin: 0 0 22px; }
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  border: 1.5px solid rgba(255, 215, 0, 0.35);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  font-size: 1rem;
+  background: #061126;
+  color: #ffffff;
+}
+.login-card input:focus { outline: none; border-color: var(--dourado); }
+.login-divider { display: flex; align-items: center; gap: 10px; margin: 18px 0 14px; color: #94a3b8; font-size: .75rem; }
+.login-divider::before, .login-divider::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.15); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: linear-gradient(135deg, #0b1e42 0%, #143673 100%);
+  color: #ffffff;
+  border: 1.5px solid var(--dourado);
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  max-width: 90%;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: transform .35s cubic-bezier(.4, 0, .2, 1), opacity .35s;
+  opacity: 0;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* DONUT */
+.donut-wrap { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; justify-content: center; padding: 12px 0; }
+.donut { width: 170px; height: 170px; border-radius: 50%; position: relative; flex-shrink: 0; box-shadow: 0 0 0 3px var(--border-color); }
+.donut-center-label {
+  position: absolute;
+  inset: 24px;
+  background: var(--donut-center);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 2;
+}
+.donut-center-label .n { font-size: 1.5rem; font-weight: 900; color: var(--text-accent); }
+.donut-center-label .l { font-size: .65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+.donut-legend { display: flex; flex-direction: column; gap: 10px; }
+.donut-legend .item { display: flex; align-items: center; gap: 10px; font-size: .88rem; }
+.donut-legend .dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+
+.empty { text-align: center; color: var(--text-muted); padding: 36px 20px; font-size: .9rem; }
+
+/* OCR PROGRESS */
+#ocrProgressWrap { margin-top: 14px; }
+#ocrProgressBar { width: 100%; height: 18px; background: var(--bg-input); border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); }
+#ocrProgressFill { height: 100%; background: var(--grad-dourado); width: 0%; transition: width .3s ease; border-radius: 10px; }
+#ocrProgressText { font-size: .78rem; color: var(--text-accent); margin-top: 8px; text-align: center; font-weight: 700; }
+
+/* RELATÓRIO */
+.rel-header { text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border-color); }
+.rel-header .logo-rel { width: 105px; height: 105px; margin: 0 auto 12px; display: block; background: #fff; border-radius: 50%; padding: 4px; border: 2px solid var(--dourado); }
+.rel-header h1 { color: var(--text-accent); margin: 0; font-size: 1.35rem; }
+.rel-header p { color: var(--text-muted); margin: 6px 0 0; font-size: .85rem; }
+.rel-section { margin-bottom: 24px; }
+.rel-section h3 { color: var(--text-accent); border-bottom: 1px solid var(--border-color); padding-bottom: 8px; font-size: .98rem; }
+.rel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 12px 0; }
+.rel-item { background: var(--bg-card-alt); padding: 14px 10px; border-radius: var(--radius-sm); text-align: center; border-left: 3px solid var(--dourado); }
+.rel-item .n { font-size: 1.4rem; font-weight: 800; color: var(--text-accent); }
+.rel-item .l { font-size: .7rem; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; font-weight: 700; }
+
+/* INSIGHTS */
+.insight-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.insight-card {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--dourado);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: .88rem;
+  color: var(--text-main);
+}
+.insight-card strong { color: var(--text-accent); }
+
+/* MODAL */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(6, 17, 38, 0.82); display: none; align-items: center; justify-content: center; z-index: 400; padding: 20px; backdrop-filter: blur(4px); }
+.modal-backdrop.show { display: flex; }
+.modal {
+  background: var(--bg-card);
+  border: 1.5px solid var(--dourado);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  max-height: 85vh;
+  overflow: auto;
+}
+.modal.modal-lg { max-width: 780px; }
+.modal h3 { margin: 0 0 14px; color: var(--text-accent); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+.modal .banco-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); margin-bottom: 8px; background: var(--bg-card-alt); }
+.modal .banco-item .nome { font-weight: 700; font-size: .9rem; color: var(--text-main); }
+.modal .banco-item .tag { font-size: .65rem; background: var(--grad-dourado); color: var(--azul-abissal); padding: 2px 8px; border-radius: 10px; margin-left: 8px; font-weight: 800; }
+.modal .banco-item .tag.personalizado { background: var(--azul-brilho); color: #ffffff; }
+.modal .banco-item button { background: transparent; border: none; color: var(--vermelho); cursor: pointer; font-size: 1rem; padding: 4px 8px; border-radius: 4px; }
+.modal .banco-item button:hover { background: var(--vermelho); color: #ffffff; }
+.modal .actions { margin-top: 16px; justify-content: flex-end; }
+
+.detalhe-grupo { margin-bottom: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-card-alt); }
+.detalhe-grupo-titulo { padding: 9px 14px; background: rgba(20, 54, 115, 0.35); font-weight: 800; font-size: .84rem; color: var(--text-accent); border-bottom: 1px solid var(--border-color); }
+.detalhe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; padding: 12px 14px; }
+.detalhe-item .k { font-size: .7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: .3px; }
+.detalhe-item .v { font-size: .88rem; color: var(--text-main); font-weight: 600; margin-top: 2px; word-break: break-word; }
+
+@media (max-width: 640px) {
+  header { padding: 10px 14px; gap: 10px; }
+  header .logo { width: 46px; height: 46px; }
+  header h1 { font-size: .96rem; }
+  nav { top: 74px; }
+  nav button { min-width: 110px; padding: 12px 10px; font-size: .78rem; }
+  .kpi .num { font-size: 1.35rem; }
+  .bar-row .name { width: 105px; font-size: .78rem; }
+}
+@media print {
+  header, nav, .actions, .btn, .search-row, details.form-section, #loginOverlay, .toast, .modal-backdrop { display: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .card { background: #fff !important; color: #000 !important; box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+  .rel-header h1, .rel-section h3, .rel-item .n, .insight-card strong { color: #0b1e42 !important; }
+  .insight-card { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+  <defs>
+    <symbol id="logo-mazon" viewBox="0 0 500 500">
+      <circle cx="250" cy="250" r="210" fill="none" stroke="#E51C24" stroke-width="26" />
+      <g fill="#E51C24">
+        <circle cx="160" cy="180" r="22" /><path d="M135 220 C 135 210, 150 205, 160 215 C 170 205, 185 210, 185 220 L 195 280 L 125 280 Z" />
+        <circle cx="250" cy="160" r="28" /><path d="M215 210 C 215 195, 235 190, 250 205 C 265 190, 285 195, 285 210 L 305 300 C 305 300, 275 315, 250 280 C 225 315, 195 300, 195 300 Z" />
+        <circle cx="340" cy="180" r="22" /><path d="M315 220 C 315 210, 330 205, 340 215 C 350 205, 365 210, 365 220 L 375 280 L 305 280 Z" />
+      </g>
+      <text x="250" y="340" font-family="Arial, sans-serif" font-weight="900" font-size="32" fill="#0b1e42" text-anchor="middle">INSTITUTO</text>
+      <text x="250" y="400" font-family="Arial, sans-serif" font-weight="900" font-size="52" fill="#E51C24" text-anchor="middle">MAZON</text>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- TELA DE AUTENTICAÇÃO -->
+<div id="loginOverlay">
+  <div id="loadingCloudBox" class="login-card" style="display:block;">
+    <svg class="logo-lg" aria-label="Logo Instituto Mazon"><use href="#logo-mazon"/></svg>
+    <h2><i class="fa-solid fa-cloud-arrow-down fa-bounce"></i> Conectando ao Banco...</h2>
+    <p>Sincronizando tabelas do Instituto Mazon no Firebase Cloud</p>
+  </div>
+
+  <div id="setupBox" class="login-card" style="display:none;">
+    <svg class="logo-lg" aria-label="Logo Instituto Mazon"><use href="#logo-mazon"/></svg>
+    <h2>Configuração Inicial na Nuvem</h2>
+    <p>Primeiro acesso — defina as senhas que ficarão salvas no banco de dados</p>
+    <input type="password" id="setupSenhaMaster" placeholder="Senha MASTER (Diretoria)" />
+    <input type="password" id="setupSenhaBasico" placeholder="Senha BÁSICO (Equipe de campo)" />
+    <button class="btn btn-primary" style="width:100%;" id="btnCriarSenhas"><i class="fa-solid fa-floppy-disk"></i> Salvar na Nuvem e Continuar</button>
+    <p id="setupErro" style="color:var(--vermelho);font-size:.8rem;margin-top:10px;display:none;">Preencha as duas senhas (mínimo 4 caracteres cada).</p>
+  </div>
+
+  <div id="loginBox" class="login-card" style="display:none;">
+    <svg class="logo-lg" aria-label="Logo Instituto Mazon"><use href="#logo-mazon"/></svg>
+    <h2>Sistema de Gestão Socioassistencial</h2>
+    <p>Acesso restrito à equipe do Instituto Mazon</p>
+    <input type="password" id="loginSenha" placeholder="Digite sua senha de acesso" />
+    <button class="btn btn-primary" style="width:100%;" id="btnLogin"><i class="fa-solid fa-unlock-keyhole"></i> Entrar no Sistema</button>
+    <p id="loginErro" style="color:var(--vermelho);font-size:.8rem;margin-top:10px;display:none;">Senha incorreta. Tente novamente.</p>
+    <div class="login-divider">ou</div>
+    <p style="font-size:.75rem;margin:0;"><a href="#" id="linkRedefinir" style="color:var(--dourado);">Redefinir configuração de senhas</a></p>
+  </div>
+</div>
+
+<!-- CABEÇALHO -->
+<header>
+  <svg class="logo" aria-label="Logo Instituto Mazon"><use href="#logo-mazon"/></svg>
+  <div class="brand">
+    <h1>Instituto Mazon <span class="badge-inst">MAZON CLOUD</span></h1>
+    <small>Gestão Socioassistencial • Cadastros, Atendimentos, Financeiro e Indicadores</small>
+  </div>
+  <div class="header-controls">
+    <span id="syncStatus"><i class="fa-solid fa-cloud-check"></i> Firebase Conectado</span>
+    <span id="perfilBadge"></span>
+    <button class="btn-header" id="btnToggleTheme" title="Alternar Modo Claro / Escuro">
+      <i class="fa-solid fa-sun" id="themeIcon"></i> <span id="themeText">Modo Claro</span>
+    </button>
+    <button class="btn-header btn-sair" id="btnSair"><i class="fa-solid fa-right-from-bracket"></i> <span>Sair</span></button>
+  </div>
+</header>
+
+<!-- NAVEGAÇÃO -->
+<nav role="tablist">
+  <button data-view="dashboard" class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+  <button data-view="familias"><i class="fa-solid fa-people-roof"></i> Famílias</button>
+  <button data-view="atendimentos"><i class="fa-solid fa-calendar-check"></i> Atendimentos</button>
+  <button data-view="financeiro"><i class="fa-solid fa-coins"></i> Financeiro</button>
+  <button data-view="relatorio"><i class="fa-solid fa-file-contract"></i> Relatório</button>
+  <button data-view="dados"><i class="fa-solid fa-database"></i> Dados</button>
+</nav>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="view active">
+    <div class="kpis" id="kpiContainer"></div>
+    <div class="card"><h2><i class="fa-solid fa-venus-mars"></i> Distribuição por Gênero</h2><div class="donut-wrap" id="sexoDonutWrap"></div></div>
+    <div class="card"><h2><i class="fa-solid fa-list-check"></i> Atividades por Tipo</h2><div class="bar-list" id="tipoChart"><p class="empty">Sem dados.</p></div></div>
+    <div class="card"><h2><i class="fa-solid fa-map-location-dot"></i> Distribuição por Bairro</h2><div class="bar-list" id="bairroChart"><p class="empty">Sem dados.</p></div></div>
+    <div class="card"><h2><i class="fa-solid fa-chart-column"></i> Atendimentos por Mês</h2><div class="bar-list" id="mesChart"><p class="empty">Sem atendimentos.</p></div></div>
+    <div class="card"><h2><i class="fa-solid fa-users-line"></i> Distribuição por Faixa Etária</h2><div class="bar-list" id="idadeChart"><p class="empty">Sem dados.</p></div></div>
+    <div class="card"><h2><i class="fa-solid fa-user-clock"></i> Faltosos / Pendentes</h2><div class="table-wrap"><table id="faltososTable"><thead><tr><th>Nome</th><th>Bairro</th><th>Data</th><th>Situação</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <!-- FAMÍLIAS -->
+  <section id="familias" class="view">
+    <div class="card">
+      <h2><i class="fa-solid fa-user-plus"></i> <span id="formTitle">Cadastro de Pessoa / Família</span></h2>
+      <form id="familyForm">
+        <input type="hidden" id="editId" />
+
+        <details class="form-section" open>
+          <summary><i class="fa-solid fa-id-card"></i> Identificação Pessoal</summary>
+          <div class="section-body">
+            <div class="grid">
+              <div class="field"><label>Ordem</label><input type="number" id="f_ordem" /></div>
+              <div class="field"><label>Nome <span class="req">*</span></label><input type="text" id="f_nome" required /></div>
+              <div class="field"><label>Sexo</label><select id="f_sexo"><option value="">Selecione</option><option>Feminino</option><option>Masculino</option></select></div>
+              <div class="field"><label>Data de Nascimento</label><input type="date" id="f_dn" /></div>
+              <div class="field"><label>Idade</label><input type="number" id="f_idade" min="0" max="130" /></div>
+              <div class="field"><label>Cor/Etnia</label><select id="f_cor"><option value="">Selecione</option><option>Branca</option><option>Preta</option><option>Parda</option><option>Amarela</option><option>Indígena</option></select></div>
+              <div class="field"><label>Naturalidade</label><input type="text" id="f_naturalidade" /></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="form-section" open>
+          <summary><i class="fa-solid fa-folder-open"></i> Documentação, Foto do Beneficiário & Scanner</summary>
+          <div class="section-body">
+            <div class="grid">
+              <div class="field"><label>RG</label><input type="text" id="f_rg" /></div>
+              <div class="field"><label>CPF</label><input type="text" id="f_cpf" placeholder="000.000.000-00" /></div>
+              <div class="field"><label>NIS (CadÚnico)</label><input type="text" id="f_nis" placeholder="000.00000.00-0" /></div>
+              <div class="field"><label>Título de Eleitor</label><input type="text" id="f_titulo_eleitor" placeholder="0000 0000 0000" maxlength="14" /></div>
+              <div class="field"><label>Zona</label><input type="text" id="f_zona_eleitoral" placeholder="000" maxlength="4" /></div>
+              <div class="field"><label>Seção</label><input type="text" id="f_secao_eleitoral" placeholder="0000" maxlength="4" /></div>
+              <div class="field"><label>Vota no Amazonas?</label><select id="f_vota_amazonas"><option value="">Selecione</option><option value="Sim">Sim</option><option value="Não">Não</option></select></div>
+              <div class="field"><label>Documentação</label><select id="f_documentacao"><option value="">Selecione</option><option>Completa</option><option>Incompleta</option><option>Não possui</option></select></div>
+            </div>
+
+            <div class="media-grid">
+              <!-- FOTO DO BENEFICIÁRIO -->
+              <div class="media-box">
+                <div class="media-box-title"><i class="fa-solid fa-camera"></i> Foto do Beneficiário</div>
+                <p class="media-box-desc">Capture com a câmera ou selecione uma foto. Comprimida automaticamente para a nuvem.</p>
+                <div class="foto-beneficiario-wrap">
+                  <div class="foto-beneficiario-preview">
+                    <img id="previewFotoBeneficiario" alt="Foto do beneficiário" />
+                    <i id="iconFotoBeneficiario" class="fa-solid fa-user foto-beneficiario-placeholder"></i>
+                  </div>
+                  <input type="hidden" id="f_foto_beneficiario" />
+                  <input type="file" id="inputCameraBeneficiario" accept="image/*" capture="user" hidden />
+                  <input type="file" id="inputArquivoBeneficiario" accept="image/*" hidden />
+                  <div class="media-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnTirarFotoBeneficiario"><i class="fa-solid fa-camera"></i> Tirar Foto</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnEscolherFotoBeneficiario"><i class="fa-solid fa-image"></i> Galeria</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="btnLimparFotoBeneficiario" title="Remover foto"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCANNER DE DOCUMENTOS -->
+              <div class="media-box">
+                <div class="media-box-title"><i class="fa-solid fa-scanner"></i> Scanner de Documentos</div>
+                <p class="media-box-desc">Digitalize RG, CPF, comprovante de residência ou anexos (imagens ou PDF).</p>
+                <input type="file" id="inputScannerDocumento" accept="image/*,application/pdf" capture="environment" multiple hidden />
+                <input type="file" id="inputAnexarDocumento" accept="image/*,application/pdf" multiple hidden />
+                <div class="media-actions" style="justify-content:flex-start;">
+                  <button type="button" class="btn btn-primary btn-sm" id="btnEscanearDocumento"><i class="fa-solid fa-qrcode"></i> Escanear com Câmera</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnAnexarDocumento"><i class="fa-solid fa-paperclip"></i> Anexar Arquivo</button>
+                </div>
+                <div id="listaDocumentosEscaneados" class="doc-scan-list"></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="form-section">
+          <summary><i class="fa-solid fa-graduation-cap"></i> Educação</summary>
+          <div class="section-body">
+            <div class="grid">
+              <div class="field"><label>Escolaridade</label><select id="f_escolaridade"><option value="">Selecione</option><option>Não alfabetizado</option><option>Ens. Fundamental incompleto</option><option>Ens. Fundamental completo</option><option>Ens. Médio incompleto</option><option>Ens. Médio completo</option><option>Superior incompleto</option><option>Superior completo</option></select></div>
+              <div class="field"><label>Estuda Atualmente?</label><select id="f_estuda"><option value="">Selecione</option><option>Não</option><option>Sim - Rede Pública</option><option>Sim - Rede Particular/Bolsa</option><option>Sim - EJA</option></select></div>
+              <div class="field"><label>Crianças/Jovens Fora da Escola?</label><select id="f_fora_escola"><option value="">Selecione</option><option>Não</option><option>Sim</option><option>Não se aplica</option></select></div>
+              <div class="field"><label>Escola</label><input type="text" id="f_escola" /></div>
+              <div class="field"><label>Série</label><input type="text" id="f_serie" /></div>
+              <div class="field"><label>Turno</label><select id="f_turno"><option value="">Selecione</option><option>Matutino</option><option>Vespertino</option><option>Noturno</option><option>Integral</option></select></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="form-section">
+          <summary><i class="fa-solid fa-people-group"></i> Composição Familiar</summary>
+          <div class="section-body">
+            <div class="grid">
+              <div class="field"><label>Nome do Pai</label><input type="text" id="f_pai" /></div>
+              <div class="field"><label>Nome da Mãe</label><input type="text" id="f_mae" /></div>
+              <div class="field"><label>Responsável Legal</label><input type="text" id="f_responsavel" /></div>
+              <div class="field"><label>Responsável Familiar</label><select id="f_chefe_familia"><option value="">Selecione</option><option>Mulher Chefe de Família</option><option>Homem Chefe de Família</option><option>Responsabilidade Compartilhada</option></select></div>
+              <div class="field"><label>Total de Moradores / Composição</label><input type="number" id="f_composicao" min="0" /></div>
+              <div class="field"><label>Qtd. Crianças (0 a 12)</label><input type="number" id="f_criancas" min="0" /></div>
+              <div class="field"><label>Qtd. Idosos (60+)</label><input type="number" id="f_idosos" min="0" /></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="form-section">
+          <summary><i class="fa-solid fa-location-dot"></i> Contato e Endereço</summary>
+          <div class="section-body">
+            <div class="grid">
+              <div class="field"><label>Contato Principal</label><input type="tel" id="f_contato" placeholder="(00) 00000-0000" /></div>
+              <div class="field"><label>Telefone / WhatsApp Recado</label><input type="tel" id="f_telefone_recado" placeholder="(00) 00000-0000" /></div>
+              <div class="field"><label>CEP</label><input type="text" id="f_cep" placeholder="00000-000" /></div>
+              <div class="field"><label>Bairro / Comunidade</label><input type="text" id="f_bairro" /></div>
+              <div class="field"><label>Zona</label><select id="f_zona"><option value="">Selecione</option><option>Oeste</option><option>Norte</option><option>Leste</option><option>Sul</option><option>Centro-Oeste</option><option>Centro-Sul</option><option>Rural</option></select></div>
+              <div class="field" style="grid-column:1/-1"><label>Endereço (Rua, Av., Beco, Nº)</label><input type="text" id="f_endereco" /></div>
+              <div class="field" style="grid-column:1/-1"><label>Ponto de Referência</label><input type="text" id="f_referencia" placeholder="Próximo à escola, igreja, parada, porto..." /></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="form-section">
+          <summary><i class="fa-solid fa-hand-holding-dollar"></i> Situação Socioeconômica</summary>
+          <div class="section-body">
+            <div class="grid">
+              <div class="field"><label>Renda Familiar (R$)</label><input type="text" id="f_renda" placeholder="0,00" /></div>
+              <div class="field"><label>Situação de Trabalho</label><select id="f_trabalho"><option value="">Selecione</option><option>Empregado formal</option><option>Autônomo/Informal</option><option>Desempregado</option><option>Aposentado/Pensionista</option><option>Do Lar</option><option>Não se aplica</option></select></div>
+              <div class="field"><label>Benefícios Sociais</label><input type="text" id="f_beneficios" placeholder="Bolsa Família, BPC/LOAS, Auxílio..." /></div>
+              <div class="field"><label>Situação de Vulnerabilidade</label><input type="text" id="f_vulnerabilidade" placeholder="Insegurança alimentar, baixa renda, risco social..." /></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="form-section">
+          <summary><i class="fa-solid fa-house-chimney"></i> Moradia e Saneamento</summary>
+          <div class="section-body">
+            <div class="grid">
+              <div class="field"><label>Tipo de Moradia</label><select id="f_moradia"><option value="">Selecione</option><option>Própria</option><option>Alugada</option><option>Cedida</option><option>Ocupação</option></select></div>
+              <div class="field"><label>Condições de Habitação</label><select id="f_condicaoHab"><option value="">Selecione</option><option>Alvenaria</option><option>Madeira</option><option>Mista</option><option>Palafita</option><option>Precária</option></select></div>
+              <div class="field"><label>Abastecimento de Água</label><select id="f_agua"><option value="">Selecione</option><option>Rede pública</option><option>Poço</option><option>Outro</option></select></div>
+              <div class="field"><label>Energia Elétrica</label><select id="f_energia"><option value="">Selecione</option><option>Rede pública</option><option>Irregular/Compartilhada</option><option>Não possui</option><option>Outro</option></select></div>
+              <div class="field"><label>Destino dos Dejetos</label><select id="f_dejetos"><option value="">Selecione</option><option>Rede de esgoto</option><option>Fossa séptica</option><option>Fossa rudimentar</option><option>Céu aberto</option></select></div>
+              <div class="field"><label>Coleta de Lixo</label><select id="f_lixo"><option value="">Selecione</option><option>Sim, regular</option><option>Sim, irregular</option><option>Não há coleta</option></select></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="form-section">
+          <summary><i class="fa-solid fa-heart-pulse"></i> Saúde</summary>
+          <div class="section-body">
+            <div class="grid">
+              <div class="field"><label>Pessoa com Deficiência (PcD)?</label><select id="f_pcd"><option value="">Selecione</option><option>Não</option><option>Sim - Física</option><option>Sim - Intelectual/TEA</option><option>Sim - Visual/Auditiva</option><option>Sim - Múltipla</option></select></div>
+              <div class="field"><label>Gestante ou Nutriz?</label><select id="f_gestante"><option value="">Selecione</option><option>Não</option><option>Gestante</option><option>Nutriz (Amamentando)</option></select></div>
+              <div class="field"><label>Alergia a medicamento?</label><select id="f_alergia"><option value="">Selecione</option><option>Não</option><option>Sim</option></select></div>
+              <div class="field"><label>Faz uso de medicamento?</label><input type="text" id="f_medicamento" placeholder="Descreva ou 'Não'" /></div>
+              <div class="field" style="grid-column:1/-1"><label>Possui doença/condição?</label><input type="text" id="f_doenca" placeholder="Descreva ou 'Não'" /></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="form-section">
+          <summary><i class="fa-solid fa-clipboard-check"></i> Cadastro</summary>
+          <div class="section-body">
+            <div class="grid">
+              <div class="field"><label>Data de Cadastro</label><input type="date" id="f_cadastro" /></div>
+              <div class="field"><label>Status</label><select id="f_status"><option value="Ativo">Ativo</option><option value="Em Análise / Visita">Em Análise / Visita</option><option value="Prioritário / Urgente">Prioritário / Urgente</option><option value="Inativo">Inativo</option></select></div>
+              <div class="field"><label>Técnico / Entrevistador</label><input type="text" id="f_responsavel_cad" placeholder="Nome do técnico ou entrevistador" /></div>
+              <div class="field" style="grid-column:1/-1"><label>Parecer Social / Demanda Principal</label><textarea id="f_parecer" rows="2" placeholder="Descreva a principal necessidade identificada, encaminhamentos ou observações do cadastro..."></textarea></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Salvar Cadastro</button>
+          <button type="button" class="btn btn-secondary" id="clearForm"><i class="fa-solid fa-eraser"></i> Limpar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-table-list"></i> Tabela de Cadastros</h2>
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="Buscar por nome, bairro, CPF..." />
+        <select id="filterStatus"><option value="">Todos status</option><option value="Ativo">Ativo</option><option value="Em Análise / Visita">Em Análise / Visita</option><option value="Prioritário / Urgente">Prioritário / Urgente</option><option value="Inativo">Inativo</option></select>
+        <select id="filterMesCadastro"><option value="">Todos os meses</option></select>
+      </div>
+      <div class="table-wrap"><table id="familiesTable"><thead><tr><th>Ordem</th><th>Nome</th><th>Sexo</th><th>Idade</th><th>Bairro</th><th>Contato</th><th>Status</th><th>Cadastro</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ATENDIMENTOS -->
+  <section id="atendimentos" class="view">
+    <div class="card">
+      <h2><i class="fa-solid fa-calendar-plus"></i> Registrar Atividade / Atendimento</h2>
+      <form id="visitForm">
+        <div class="grid">
+          <div class="field" style="grid-column:1/-1"><label>Pessoa/Família <span class="req">*</span></label><select id="v_pessoa" required><option value="">Selecione</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label>Tipo de Atividade <span class="req">*</span></label><select id="v_tipo" required><option value="">Selecione</option><option>Atendimento Socioassistencial</option><option>Cadastro</option><option>Recadastro</option><option>Visita Domiciliar</option><option>Busca Ativa</option><option>Roda de Conversa</option><option>Palestra</option><option>Encaminhamento</option><option>Acompanhamento</option><option>Outro</option></select></div>
+          <div class="field"><label>Data <span class="req">*</span></label><input type="date" id="v_data" required /></div>
+          <div class="field"><label>Situação</label><select id="v_situacao"><option value="Presente">Presente</option><option value="Falta">Falta</option></select></div>
+          <div class="field" style="grid-column:1/-1"><label>Observações</label><textarea id="v_obs" rows="3"></textarea></div>
+        </div>
+        <div class="actions"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-thumbtack"></i> Registrar Atividade</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2><i class="fa-solid fa-clock-rotate-left"></i> Tabela de Histórico de Atividades</h2>
+      <div class="table-wrap"><table id="visitsTable"><thead><tr><th>Data</th><th>Nome</th><th>Tipo</th><th>Bairro</th><th>Situação</th><th>Observações</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- FINANCEIRO -->
+  <section id="financeiro" class="view">
+    <div class="kpis" id="finKpiContainer"></div>
+    <div class="card"><h2><i class="fa-solid fa-chart-line"></i> Entradas x Saídas por Mês</h2><div class="bar-list" id="finMesChart"><p class="empty">Sem movimentações.</p></div></div>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-building-columns"></i> Tabela de Contas / Fomentos</h2>
+      <form id="contaForm"><div class="grid">
+        <div class="field"><label>Nome do Fomento/Projeto <span class="req">*</span></label><input type="text" id="c_projeto" required /></div>
+        <div class="field"><label>Origem do Recurso</label><input type="text" id="c_origem" placeholder="Ex: Prefeitura, Emenda..." /></div>
+        <div class="field">
+          <label>Banco</label>
+          <div class="banco-row">
+            <select id="c_banco"><option value="">Selecione...</option></select>
+            <button type="button" class="btn-icon-add" id="btnGerenciarBancos" title="Gerenciar bancos"><i class="fa-solid fa-gear"></i></button>
+          </div>
+        </div>
+        <div class="field"><label>Agência</label><input type="text" id="c_agencia" /></div>
+        <div class="field"><label>Conta Número</label><input type="text" id="c_conta" /></div>
+        <div class="field"><label>Valor Inicial (R$)</label><input type="text" id="c_valorInicial" placeholder="0,00" /></div>
+      </div><div class="actions"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Salvar Conta</button></div></form>
+      <div class="table-wrap" style="margin-top:16px;"><table id="contasTable"><thead><tr><th>Projeto</th><th>Origem</th><th>Banco</th><th>Agência</th><th>Conta</th><th>Valor Inicial</th><th>Saldo Atual</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-money-bill-transfer"></i> Contas a Pagar / Tabela de Movimentações</h2>
+      <form id="movForm"><div class="grid">
+        <div class="field" style="grid-column:1/-1"><label>Conta/Fomento Vinculado <span class="req">*</span></label><select id="m_conta" required><option value="">Selecione</option></select></div>
+        <div class="field"><label>Tipo <span class="req">*</span></label><select id="m_tipo" required><option value="Saída">Saída (Conta a Pagar)</option><option value="Entrada">Entrada (Recebimento)</option></select></div>
+        <div class="field"><label>Destinatário/Origem</label><input type="text" id="m_destinatario" /></div>
+        <div class="field"><label>Valor (R$) <span class="req">*</span></label><input type="text" id="m_valor" placeholder="0,00" required /></div>
+        <div class="field"><label>Data <span class="req">*</span></label><input type="date" id="m_data" required /></div>
+        <div class="field"><label>Status</label><select id="m_status"><option value="Pago">Pago/Recebido</option><option value="Pendente">Pendente</option></select></div>
+        <div class="field" style="grid-column:1/-1"><label>Descrição</label><input type="text" id="m_descricao" /></div>
+      </div><div class="actions"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus-circle"></i> Registrar Movimentação</button></div></form>
+
+      <div class="search-row" style="margin-top:20px;">
+        <select id="filterMovBanco"><option value="">Todos os bancos</option></select>
+        <select id="filterMovTipo"><option value="">Todos os tipos</option><option value="Entrada">Somente Entradas</option><option value="Saída">Somente Saídas</option></select>
+        <select id="filterMovMes"><option value="">Todos os meses</option></select>
+        <input type="search" id="filterMovBusca" placeholder="Buscar destinatário ou descrição..." />
+      </div>
+      <div id="movResumo" style="font-size:.82rem;color:var(--text-muted);margin-bottom:10px;font-weight:600;"></div>
+
+      <div class="table-wrap">
+        <table id="movTable">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Conta</th>
+              <th>Banco</th>
+              <th>Tipo</th>
+              <th>Destinatário</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-file-invoice-dollar"></i> Importar Extrato Bancário</h2>
+      <p style="font-size:.85rem;color:var(--text-muted);">Suporta CSV, Excel (.xlsx) e PDF da <strong>CAIXA</strong> e do <strong>Mercado Pago</strong> (nativo ou escaneado via OCR).</p>
+      <div class="grid"><div class="field"><label>Conta/Fomento de destino</label><select id="imp_conta"><option value="">Selecione</option></select></div></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnImportExtratoCSV"><i class="fa-solid fa-file-excel"></i> Importar CSV/Excel</button>
+        <input type="file" id="fileExtratoCSV" accept=".csv,.xlsx,.xls" hidden />
+        <button class="btn btn-outline" id="btnImportExtratoPDF"><i class="fa-solid fa-file-pdf"></i> Importar Extrato PDF (OCR)</button>
+        <input type="file" id="fileExtratoPDF" accept=".pdf" hidden />
+      </div>
+      <div id="ocrProgressWrap" style="display:none;"><div id="ocrProgressBar"><div id="ocrProgressFill"></div></div><div id="ocrProgressText">Aguardando...</div></div>
+      <div id="ocrLancPreview"></div>
+    </div>
+  </section>
+
+  <!-- RELATÓRIO -->
+  <section id="relatorio" class="view">
+    <div class="card">
+      <h2><i class="fa-solid fa-file-lines"></i> Gerar Relatório de Atividades</h2>
+      <div class="grid">
+        <div class="field"><label>Período — De</label><input type="date" id="rel_de" /></div>
+        <div class="field"><label>Período — Até</label><input type="date" id="rel_ate" /></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnGerarRelatorio"><i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Relatório</button>
+        <button class="btn btn-outline" id="btnImprimir"><i class="fa-solid fa-print"></i> Imprimir / PDF</button>
+      </div>
+    </div>
+    <div class="card" id="relatorioOutput" style="display:none;"><div id="relatorioConteudo"></div></div>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-users-viewfinder"></i> Relatório de Cadastrados e Insights</h2>
+      <div class="grid">
+        <div class="field"><label>Filtrar por Status</label><select id="rel_cad_status"><option value="">Todos os status</option><option value="Ativo">Ativo</option><option value="Em Análise / Visita">Em Análise / Visita</option><option value="Prioritário / Urgente">Prioritário / Urgente</option><option value="Inativo">Inativo</option></select></div>
+        <div class="field"><label>Filtrar por Bairro</label><input type="text" id="rel_cad_bairro" placeholder="Ex: Compensa, Cidade de Deus..." /></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnGerarRelCadastrados"><i class="fa-solid fa-lightbulb"></i> Gerar Relatório de Cadastrados e Insights</button>
+        <button class="btn btn-outline" id="btnImprimirCad"><i class="fa-solid fa-print"></i> Imprimir / PDF</button>
+      </div>
+      <div id="relatorioCadastradosOutput" style="margin-top:16px;"></div>
+    </div>
+
+    <div class="card" data-master-only>
+      <h2><i class="fa-solid fa-stethoscope"></i> Diagnóstico Social</h2>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnDiagnostico"><i class="fa-solid fa-chart-simple"></i> Gerar Diagnóstico</button>
+        <button class="btn btn-outline" id="btnImprimirDiag"><i class="fa-solid fa-print"></i> Imprimir / PDF</button>
+      </div>
+      <div id="diagnosticoOutput" style="margin-top:16px;"></div>
+    </div>
+  </section>
+
+  <!-- DADOS -->
+  <section id="dados" class="view">
+    <div class="card">
+      <h2><i class="fa-solid fa-cloud-arrow-up"></i> Importar / Exportar Dados do Banco</h2>
+      <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:14px;">Todos os registros são sincronizados automaticamente no Firebase Firestore (<code>mazon-projeto</code>).</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnImport"><i class="fa-solid fa-file-import"></i> Importar CSV de Famílias</button>
+        <input type="file" id="fileImport" accept=".csv" hidden />
+        <button class="btn btn-outline" id="btnExportFam"><i class="fa-solid fa-file-export"></i> Exportar Famílias (CSV)</button>
+        <button class="btn btn-outline" id="btnExportVis"><i class="fa-solid fa-file-export"></i> Exportar Atendimentos (CSV)</button>
+        <button class="btn btn-danger" id="btnClearAll"><i class="fa-solid fa-trash-can"></i> Limpar Todas as Tabelas</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL DETALHES DO CADASTRO (OLHO) -->
+<div class="modal-backdrop" id="modalDetalhesFamilia">
+  <div class="modal modal-lg">
+    <h3 id="detalheTitulo"><i class="fa-solid fa-eye"></i> Detalhes do Cadastro</h3>
+    <div id="detalheConteudo"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-outline" id="btnEditarDoModal"><i class="fa-solid fa-pen"></i> Editar Cadastro</button>
+      <button type="button" class="btn btn-secondary" id="btnFecharDetalhes">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GERENCIAR BANCOS -->
+<div class="modal-backdrop" id="modalBancos">
+  <div class="modal">
+    <h3><i class="fa-solid fa-building-columns"></i> Gerenciar Bancos</h3>
+    <p style="font-size:.8rem;color:var(--text-muted);margin:0 0 14px;">Bancos pré-cadastrados não podem ser removidos. Os personalizados são salvos na nuvem.</p>
+    <div id="listaBancosModal" style="max-height:300px;overflow:auto;"></div>
+    <div class="grid" style="margin-top:14px;">
+      <div class="field" style="grid-column:1/-1;">
+        <label>Adicionar novo banco</label>
+        <div class="banco-row">
+          <input type="text" id="novoBancoNome" placeholder="Ex: BANCO ORIGINAL, SAFRA..." maxlength="40" />
+          <button type="button" class="btn btn-primary" id="btnAddBanco"><i class="fa-solid fa-plus"></i> Adicionar</button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="btnFecharModalBancos">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fa-solid fa-circle-info" style="color:var(--dourado);"></i><span id="toastMsg"></span></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import {
+  getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
+  onSnapshot, writeBatch, getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+/* ============================================================
+   CONFIGURAÇÃO FIREBASE (CHAVES API INTEGRADAS)
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyB4C9gyqqee7m907oE5dYfaXr5aNOBU6qc",
+  authDomain: "mazon-projeto.firebaseapp.com",
+  projectId: "mazon-projeto",
+  storageBucket: "mazon-projeto.firebasestorage.app",
+  messagingSenderId: "377237049699",
+  appId: "1:377237049699:web:d785ce5983ce51113a4356"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* Referências das Tabelas (Coleções) no Firestore */
+const COL_CONFIG = collection(db, "config");
+const COL_FAMILIAS = collection(db, "familias");
+const COL_ATENDIMENTOS = collection(db, "atendimentos");
+const COL_CONTAS = collection(db, "contas");
+const COL_MOVIMENTACOES = collection(db, "movimentacoes");
+
+/* Estado em Memória (Sem localStorage) */
+const BANCOS_PADRAO = [
+  "CAIXA", "MERCADO PAGO", "BRADESCO", "ITAÚ", "BANCO DO BRASIL",
+  "NUBANK", "SANTANDER", "BANCO INTER", "SICOOB", "SICREDI",
+  "C6 BANK", "PAGSEGURO", "PICPAY", "BANCO PAN", "BANCO ORIGINAL"
+];
+
+let senhasConfig = null;
+let configCarregada = false;
+let userRole = null;
+let familias = [];
+let atendimentos = [];
+let contas = [];
+let movimentacoes = [];
+let bancosPersonalizados = [];
+let documentosEscaneados = [];
+let familiaVisualizadaId = null;
+
+/* ============================================================
+   ALTERNÂNCIA DE TEMA (ESCURO / CLARO)
+   ============================================================ */
+let currentTheme = "dark";
+const btnToggleTheme = document.getElementById("btnToggleTheme");
+btnToggleTheme.addEventListener("click", () => {
+  currentTheme = currentTheme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  const icon = document.getElementById("themeIcon");
+  const text = document.getElementById("themeText");
+  if (currentTheme === "dark") {
+    icon.className = "fa-solid fa-sun";
+    text.textContent = "Modo Claro";
+  } else {
+    icon.className = "fa-solid fa-moon";
+    text.textContent = "Modo Escuro";
+  }
+});
+
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
+function toast(msg) {
+  const t = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+}
+function fmtDate(d) {
+  if (!d) return "-";
+  const [y, m, day] = d.split("-");
+  return day && m && y ? `${day}/${m}/${y}` : d;
+}
+function calcularIdadePorData(dataNasc) {
+  if (!dataNasc) return "";
+  const partes = dataNasc.split("-");
+  if (partes.length !== 3) return "";
+  const ano = parseInt(partes[0], 10);
+  const mes = parseInt(partes[1], 10) - 1;
+  const dia = parseInt(partes[2], 10);
+  const nasc = new Date(ano, mes, dia);
+  if (isNaN(nasc.getTime())) return "";
+  const hoje = new Date();
+  let idade = hoje.getFullYear() - nasc.getFullYear();
+  const mDiff = hoje.getMonth() - nasc.getMonth();
+  if (mDiff < 0 || (mDiff === 0 && hoje.getDate() < nasc.getDate())) idade--;
+  return idade >= 0 && idade <= 130 ? String(idade) : "";
+}
+function parseValorBR(texto) {
+  if (typeof texto === "number") return texto;
+  if (!texto) return 0;
+  let t = String(texto).trim().replace(/R\$\s?/gi, "").replace(/\s/g, "");
+  let negativo = false;
+  if (/^-/.test(t) || /-$/.test(t) || /^\(.*\)$/.test(t)) negativo = true;
+  t = t.replace(/^-|-$|^\(|\)$/g, "");
+  if (/D$/i.test(t)) { negativo = true; t = t.replace(/D$/i, ""); }
+  if (/C$/i.test(t)) t = t.replace(/C$/i, "");
+  if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  const n = parseFloat(t) || 0;
+  return negativo ? -Math.abs(n) : n;
+}
+function formatBRL(valor) {
+  return parseValorBR(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
+}
+function aplicarMascaraMoeda(input) {
+  if (!input) return;
+  input.addEventListener("input", () => {
+    let v = input.value.replace(/\D/g, "");
+    v = (parseInt(v || "0") / 100).toFixed(2) + "";
+    v = v.replace(".", ",").replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+    input.value = v;
+  });
+}
+function aplicarMascaraCPF(input) {
+  if (!input) return;
+  input.addEventListener("input", () => {
+    let v = input.value.replace(/\D/g, "").slice(0, 11);
+    v = v.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    input.value = v;
+  });
+}
+function aplicarMascaraTitulo(input) {
+  if (!input) return;
+  input.addEventListener("input", () => {
+    let v = input.value.replace(/\D/g, "").slice(0, 12);
+    v = v.replace(/(\d{4})(?=\d)/g, "$1 ");
+    input.value = v;
+  });
+}
+function aplicarMascaraTelefone(input) {
+  if (!input) return;
+  input.addEventListener("input", () => {
+    let v = input.value.replace(/\D/g, "").slice(0, 11);
+    if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+    else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+    else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+    input.value = v;
+  });
+}
+function aplicarMascaraCEP(input) {
+  if (!input) return;
+  input.addEventListener("input", () => {
+    let v = input.value.replace(/\D/g, "").slice(0, 8);
+    v = v.replace(/(\d{5})(\d)/, "$1-$2");
+    input.value = v;
+  });
+}
+function debounce(fn, wait) {
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
+}
+function carregarScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
+
+/* ============================================================
+   FOTO DO BENEFICIÁRIO & SCANNER DE DOCUMENTOS
+   ============================================================ */
+function comprimirImagemBase64(file, maxDim = 900, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function lerArquivoDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = ev => resolve(ev.target.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function atualizarPreviewFotoBeneficiario(base64) {
+  const hidden = document.getElementById("f_foto_beneficiario");
+  const img = document.getElementById("previewFotoBeneficiario");
+  const icon = document.getElementById("iconFotoBeneficiario");
+  hidden.value = base64 || "";
+  if (base64) {
+    img.src = base64;
+    img.classList.add("has-img");
+    icon.classList.add("hidden");
+  } else {
+    img.removeAttribute("src");
+    img.classList.remove("has-img");
+    icon.classList.remove("hidden");
+  }
+}
+
+function renderDocumentosEscaneados() {
+  const container = document.getElementById("listaDocumentosEscaneados");
+  if (!container) return;
+  if (!documentosEscaneados.length) {
+    container.innerHTML = `<div class="doc-scan-meta">Nenhum documento digitalizado ou anexado.</div>`;
+    return;
+  }
+  container.innerHTML = documentosEscaneados.map((docItem, idx) => {
+    const isPdf = docItem.tipo === "application/pdf" || (docItem.data || "").startsWith("data:application/pdf");
+    const thumbHtml = isPdf
+      ? `<div class="doc-scan-thumb"><i class="fa-solid fa-file-pdf"></i></div>`
+      : `<img class="doc-scan-thumb" src="${docItem.data}" alt="${docItem.nome}" />`;
+    return `
+      <div class="doc-scan-item">
+        <div class="doc-scan-info">
+          ${thumbHtml}
+          <div style="min-width:0;">
+            <div class="doc-scan-nome" title="${docItem.nome}">${docItem.nome}</div>
+            <div class="doc-scan-meta">${docItem.dataScan || ""}</div>
+          </div>
+        </div>
+        <div class="doc-scan-btns">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.abrirDocumentoEscaneado(${idx})" title="Visualizar"><i class="fa-solid fa-eye"></i></button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="window.removerDocumentoEscaneado(${idx})" title="Remover"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+window.abrirDocumentoEscaneado = function(idx) {
+  const item = documentosEscaneados[idx];
+  if (!item || !item.data) return;
+  const win = window.open("", "_blank");
+  if (!win) { toast("Permita pop-ups para visualizar o documento."); return; }
+  if (item.data.startsWith("data:application/pdf")) {
+    win.document.write(`<iframe src="${item.data}" style="width:100%;height:100vh;border:0;"></iframe>`);
+  } else {
+    win.document.write(`<img src="${item.data}" style="max-width:100%;height:auto;display:block;margin:0 auto;" />`);
+  }
+};
+
+window.removerDocumentoEscaneado = function(idx) {
+  documentosEscaneados.splice(idx, 1);
+  renderDocumentosEscaneados();
+  toast("Documento removido.");
+};
+
+async function handleFotoBeneficiarioInput(e) {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const base64 = await comprimirImagemBase64(file, 640, 0.78);
+    atualizarPreviewFotoBeneficiario(base64);
+    toast("Foto do beneficiário capturada!");
+  } catch (err) {
+    toast("Erro ao processar foto: " + err.message);
+  }
+}
+
+async function handleDocumentosInput(e) {
+  const files = Array.from(e.target.files || []);
+  e.target.value = "";
+  if (!files.length) return;
+  try {
+    for (const file of files) {
+      const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+      const dataUrl = isPdf
+        ? await lerArquivoDataURL(file)
+        : await comprimirImagemBase64(file, 1100, 0.78);
+      documentosEscaneados.push({
+        nome: file.name || `Documento_${documentosEscaneados.length + 1}.jpg`,
+        tipo: file.type || (isPdf ? "application/pdf" : "image/jpeg"),
+        data: dataUrl,
+        dataScan: new Date().toLocaleDateString("pt-BR")
+      });
+    }
+    renderDocumentosEscaneados();
+    toast(`${files.length} documento(s) adicionado(s)!`);
+  } catch (err) {
+    toast("Erro ao digitalizar documento: " + err.message);
+  }
+}
+
+document.getElementById("btnTirarFotoBeneficiario").onclick = () => document.getElementById("inputCameraBeneficiario").click();
+document.getElementById("btnEscolherFotoBeneficiario").onclick = () => document.getElementById("inputArquivoBeneficiario").click();
+document.getElementById("inputCameraBeneficiario").onchange = handleFotoBeneficiarioInput;
+document.getElementById("inputArquivoBeneficiario").onchange = handleFotoBeneficiarioInput;
+document.getElementById("btnLimparFotoBeneficiario").onclick = () => {
+  atualizarPreviewFotoBeneficiario("");
+  toast("Foto removida.");
+};
+
+document.getElementById("btnEscanearDocumento").onclick = () => document.getElementById("inputScannerDocumento").click();
+document.getElementById("btnAnexarDocumento").onclick = () => document.getElementById("inputAnexarDocumento").click();
+document.getElementById("inputScannerDocumento").onchange = handleDocumentosInput;
+document.getElementById("inputAnexarDocumento").onchange = handleDocumentosInput;
+renderDocumentosEscaneados();
+
+/* ============================================================
+   SINCRONIZAÇÃO EM TEMPO REAL COM FIRESTORE (TABELAS)
+   ============================================================ */
+function setSyncIndicator(online, msg) {
+  const el = document.getElementById("syncStatus");
+  if (!el) return;
+  if (online) {
+    el.classList.remove("offline");
+    el.innerHTML = `<i class="fa-solid fa-cloud-check"></i> ${msg || "Nuvem Sincronizada"}`;
+  } else {
+    el.classList.add("offline");
+    el.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${msg || "Erro de Conexão"}`;
+  }
+}
+
+/* 1. Tabela de Configurações (Senhas e Bancos Personalizados) */
+onSnapshot(doc(db, "config", "sistema"), (snap) => {
+  if (snap.exists()) {
+    const data = snap.data();
+    senhasConfig = data.senhas || null;
+    bancosPersonalizados = Array.isArray(data.bancosPersonalizados) ? data.bancosPersonalizados : [];
+  } else {
+    senhasConfig = null;
+    bancosPersonalizados = [];
+  }
+  configCarregada = true;
+  if (!userRole) mostrarTelaCorreta();
+  popularBancoSelect();
+  renderModalBancos();
+  popularFiltrosMovimentacoes();
+  setSyncIndicator(true, "Firebase Conectado");
+}, (err) => {
+  console.error("Erro Firestore Config:", err);
+  setSyncIndicator(false, "Verifique as Regras do Firestore");
+  toast("Erro ao conectar no Firestore: " + err.message);
+});
+
+/* 2. Tabela de Famílias */
+onSnapshot(COL_FAMILIAS, (snap) => {
+  familias = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderFamilies();
+  populateMesCadastroFilter();
+  populatePessoaSelect();
+  renderDashboard();
+});
+
+/* 3. Tabela de Atendimentos */
+onSnapshot(COL_ATENDIMENTOS, (snap) => {
+  atendimentos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderVisits();
+  renderDashboard();
+});
+
+/* 4. Tabela de Contas */
+onSnapshot(COL_CONTAS, (snap) => {
+  contas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  popularBancoSelect();
+  renderContas();
+  populateContaSelects();
+  popularFiltrosMovimentacoes();
+  renderMovimentacoes();
+  renderFinDashboard();
+});
+
+/* 5. Tabela de Movimentações */
+onSnapshot(COL_MOVIMENTACOES, (snap) => {
+  movimentacoes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  popularFiltrosMovimentacoes();
+  renderMovimentacoes();
+  renderContas();
+  renderFinDashboard();
+});
+
+/* ============================================================
+   BANCOS — Gerenciamento na Nuvem
+   ============================================================ */
+function getListaBancos() {
+  const usados = contas.map(c => c.banco).filter(Boolean);
+  const todos = [...BANCOS_PADRAO, ...bancosPersonalizados, ...usados];
+  const unicos = [...new Set(todos.map(b => String(b).trim().toUpperCase()).filter(Boolean))];
+  return unicos.sort((a, b) => {
+    const aPad = BANCOS_PADRAO.includes(a);
+    const bPad = BANCOS_PADRAO.includes(b);
+    if (aPad !== bPad) return aPad ? -1 : 1;
+    return a.localeCompare(b);
+  });
+}
+
+function popularBancoSelect() {
+  const sel = document.getElementById("c_banco");
+  if (!sel) return;
+  const atual = sel.value;
+  const lista = getListaBancos();
+  sel.innerHTML = '<option value="">Selecione...</option>' +
+    lista.map(b => {
+      const isPadrao = BANCOS_PADRAO.includes(b);
+      return `<option value="${b}">${b}${isPadrao ? "" : " ★"}</option>`;
+    }).join("");
+  if (atual && lista.includes(atual)) sel.value = atual;
+}
+
+function renderModalBancos() {
+  const lista = document.getElementById("listaBancosModal");
+  if (!lista) return;
+  const todos = getListaBancos();
+  lista.innerHTML = todos.map(b => {
+    const isPadrao = BANCOS_PADRAO.includes(b);
+    return `<div class="banco-item">
+      <div>
+        <span class="nome">${b}</span>
+        <span class="tag ${isPadrao ? "" : "personalizado"}">${isPadrao ? "PADRÃO" : "PERSONALIZADO"}</span>
+      </div>
+      ${isPadrao ? "" : `<button type="button" onclick="window.removerBanco('${b}')" title="Remover"><i class="fa-solid fa-trash"></i></button>`}
+    </div>`;
+  }).join("");
+}
+
+async function adicionarBanco(nomeOriginal) {
+  const nome = String(nomeOriginal || "").trim().toUpperCase();
+  if (!nome) { toast("Informe o nome do banco."); return false; }
+  if (nome.length > 40) { toast("Nome muito longo (máx 40)."); return false; }
+  if (BANCOS_PADRAO.includes(nome)) { toast("Este banco já é padrão."); return false; }
+  if (bancosPersonalizados.includes(nome)) { toast("Este banco já foi cadastrado."); return false; }
+  const novaLista = [...bancosPersonalizados, nome].sort();
+  await setDoc(doc(db, "config", "sistema"), { bancosPersonalizados: novaLista }, { merge: true });
+  return true;
+}
+
+window.removerBanco = async function(nome) {
+  if (!confirm(`Remover o banco "${nome}"?`)) return;
+  const novaLista = bancosPersonalizados.filter(b => b !== nome);
+  await setDoc(doc(db, "config", "sistema"), { bancosPersonalizados: novaLista }, { merge: true });
+  toast("Banco removido da nuvem.");
+};
+
+/* ============================================================
+   AUTENTICAÇÃO
+   ============================================================ */
+function aplicarPermissoes() {
+  const isMaster = userRole === "master";
+  document.querySelectorAll("nav button").forEach(btn => {
+    const restrito = ["financeiro", "dados"].includes(btn.dataset.view);
+    btn.style.display = (restrito && !isMaster) ? "none" : "";
+  });
+  document.querySelectorAll("[data-master-only]").forEach(el => {
+    el.style.display = isMaster ? "" : "none";
+  });
+  const badge = document.getElementById("perfilBadge");
+  if (badge) {
+    badge.innerHTML = isMaster
+      ? '<i class="fa-solid fa-crown"></i> Master'
+      : '<i class="fa-solid fa-user-shield"></i> Básico';
+  }
+}
+
+function mostrarTelaCorreta() {
+  const loading = document.getElementById("loadingCloudBox");
+  const setup = document.getElementById("setupBox");
+  const login = document.getElementById("loginBox");
+  if (!configCarregada) {
+    loading.style.display = "block"; setup.style.display = "none"; login.style.display = "none";
+    return;
+  }
+  loading.style.display = "none";
+  if (!senhasConfig) {
+    setup.style.display = "block"; login.style.display = "none";
+  } else {
+    setup.style.display = "none"; login.style.display = "block";
+  }
+}
+
+document.getElementById("btnCriarSenhas").addEventListener("click", async () => {
+  const master = document.getElementById("setupSenhaMaster").value.trim();
+  const basico = document.getElementById("setupSenhaBasico").value.trim();
+  if (master.length < 4 || basico.length < 4) {
+    document.getElementById("setupErro").style.display = "block";
+    return;
+  }
+  try {
+    await setDoc(doc(db, "config", "sistema"), { senhas: { master, basico } }, { merge: true });
+    toast("Senhas salvas na nuvem com sucesso!");
+  } catch (e) {
+    toast("Erro ao salvar senhas: " + e.message);
+  }
+});
+
+document.getElementById("btnLogin").addEventListener("click", () => {
+  const senha = document.getElementById("loginSenha").value;
+  if (!senhasConfig) { mostrarTelaCorreta(); return; }
+  if (senha === senhasConfig.master) userRole = "master";
+  else if (senha === senhasConfig.basico) userRole = "basico";
+  else { document.getElementById("loginErro").style.display = "block"; return; }
+  document.getElementById("loginOverlay").style.display = "none";
+  aplicarPermissoes();
+  toast("Bem-vindo(a) ao Instituto Mazon!");
+});
+
+document.getElementById("loginSenha").addEventListener("keypress", e => { if (e.key === "Enter") document.getElementById("btnLogin").click(); });
+document.getElementById("setupSenhaBasico").addEventListener("keypress", e => { if (e.key === "Enter") document.getElementById("btnCriarSenhas").click(); });
+document.getElementById("linkRedefinir").addEventListener("click", async e => {
+  e.preventDefault();
+  if (!confirm("Isso vai APAGAR as senhas atuais na nuvem. Continuar?")) return;
+  await setDoc(doc(db, "config", "sistema"), { senhas: null }, { merge: true });
+  toast("Configuração reiniciada.");
+});
+document.getElementById("btnSair").addEventListener("click", () => {
+  if (!confirm("Deseja realmente sair do sistema?")) return;
+  userRole = null;
+  document.getElementById("loginSenha").value = "";
+  document.getElementById("loginErro").style.display = "none";
+  document.getElementById("loginOverlay").style.display = "flex";
+  mostrarTelaCorreta();
+});
+
+/* ============================================================
+   NAVEGAÇÃO
+   ============================================================ */
+document.querySelectorAll("nav button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("nav button").forEach(bb => bb.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById(b.dataset.view).classList.add("active");
+    const v = b.dataset.view;
+    if (v === "dashboard") renderDashboard();
+    if (v === "atendimentos") { populatePessoaSelect(); renderVisits(); }
+    if (v === "financeiro") {
+      popularBancoSelect(); renderContas(); populateContaSelects();
+      popularFiltrosMovimentacoes(); renderMovimentacoes(); renderFinDashboard();
+    }
+  };
+});
+
+/* ============================================================
+   TABELA FAMÍLIAS (CRUD FIRESTORE + BLOCOS SOCIOASSISTENCIAIS)
+   ============================================================ */
+const fFields = [
+  "ordem", "nome", "sexo", "dn", "idade", "cor", "naturalidade",
+  "rg", "cpf", "nis", "titulo_eleitor", "zona_eleitoral", "secao_eleitoral", "vota_amazonas", "documentacao",
+  "escolaridade", "estuda", "fora_escola", "escola", "serie", "turno",
+  "pai", "mae", "responsavel", "chefe_familia", "composicao", "criancas", "idosos",
+  "contato", "telefone_recado", "cep", "bairro", "zona", "endereco", "referencia",
+  "renda", "trabalho", "beneficios", "vulnerabilidade",
+  "moradia", "condicaoHab", "agua", "energia", "dejetos", "lixo",
+  "pcd", "gestante", "alergia", "medicamento", "doenca",
+  "cadastro", "status", "responsavel_cad", "parecer"
+];
+
+function getFormData() {
+  const o = {};
+  fFields.forEach(f => {
+    const el = document.getElementById("f_" + f);
+    o[f] = el ? el.value.trim() : "";
+  });
+  o.foto_beneficiario = document.getElementById("f_foto_beneficiario").value || "";
+  o.documentos_escaneados = [...documentosEscaneados];
+  return o;
+}
+function fillForm(d) {
+  fFields.forEach(f => {
+    const el = document.getElementById("f_" + f);
+    if (el) el.value = d[f] || "";
+  });
+  atualizarPreviewFotoBeneficiario(d.foto_beneficiario || "");
+  documentosEscaneados = Array.isArray(d.documentos_escaneados) ? [...d.documentos_escaneados] : [];
+  renderDocumentosEscaneados();
+}
+function clearForm() {
+  document.getElementById("familyForm").reset();
+  document.getElementById("editId").value = "";
+  document.getElementById("formTitle").textContent = "Cadastro de Pessoa / Família";
+  document.getElementById("f_status").value = "Ativo";
+  document.getElementById("f_cadastro").value = new Date().toISOString().slice(0, 10);
+  atualizarPreviewFotoBeneficiario("");
+  documentosEscaneados = [];
+  renderDocumentosEscaneados();
+}
+
+document.getElementById("f_dn").addEventListener("change", (e) => {
+  const idadeCalc = calcularIdadePorData(e.target.value);
+  if (idadeCalc !== "") {
+    document.getElementById("f_idade").value = idadeCalc;
+  }
+});
+
+document.getElementById("familyForm").onsubmit = async e => {
+  e.preventDefault();
+  const data = getFormData();
+  if (!data.nome) { toast("Informe o nome."); return; }
+  if (!data.idade && data.dn) {
+    data.idade = calcularIdadePorData(data.dn);
+  }
+  const id = document.getElementById("editId").value;
+  try {
+    if (id) {
+      await updateDoc(doc(db, "familias", id), data);
+      toast("Cadastro atualizado na nuvem!");
+    } else {
+      await addDoc(COL_FAMILIAS, data);
+      toast("Cadastro salvo na nuvem!");
+    }
+    clearForm();
+  } catch (err) {
+    toast("Erro ao salvar cadastro: " + err.message);
+  }
+};
+document.getElementById("clearForm").onclick = clearForm;
+
+function populateMesCadastroFilter() {
+  const sel = document.getElementById("filterMesCadastro");
+  const meses = new Set(familias.map(f => f.cadastro).filter(Boolean).map(d => d.slice(0, 7)));
+  const atual = sel.value;
+  sel.innerHTML = '<option value="">Todos os meses</option>' + [...meses].sort().reverse().map(m => `<option value="${m}">${m}</option>`).join("");
+  sel.value = atual;
+}
+
+function renderFamilies() {
+  const t = document.querySelector("#familiesTable tbody");
+  const s = document.getElementById("searchInput").value.toLowerCase();
+  const fstatus = document.getElementById("filterStatus").value;
+  const fmes = document.getElementById("filterMesCadastro").value;
+  const list = familias.filter(f => {
+    const ms = !s || Object.values(f).some(v => String(v).toLowerCase().includes(s));
+    const mst = !fstatus || (f.status || "Ativo") === fstatus;
+    const mm = !fmes || (f.cadastro || "").slice(0, 7) === fmes;
+    return ms && mst && mm;
+  });
+  if (list.length === 0) {
+    t.innerHTML = `<tr><td colspan="9" class="empty">Nenhum cadastro encontrado.</td></tr>`;
+    return;
+  }
+  t.innerHTML = list.map(f => `<tr>
+    <td>${f.ordem || "-"}</td>
+    <td><strong>${f.nome}</strong></td>
+    <td>${f.sexo || "-"}</td>
+    <td>${f.idade || calcularIdadePorData(f.dn) || "-"}</td>
+    <td>${f.bairro || "-"}</td>
+    <td>${f.contato || f.telefone_recado || "-"}</td>
+    <td><span class="badge ${(f.status || "Ativo") === "Ativo" ? "badge-ativo" : ((f.status || "").includes("Análise") || (f.status || "").includes("Prioritário") ? "badge-pendente" : "badge-falta")}">${f.status || "Ativo"}</span></td>
+    <td>${fmtDate(f.cadastro)}</td>
+    <td>
+      <button class="btn btn-secondary" style="padding:6px 9px;" onclick="window.viewFamily('${f.id}')" title="Visualizar cadastro completo"><i class="fa-solid fa-eye"></i></button>
+      <button class="btn btn-secondary" style="padding:6px 9px;" onclick="window.editFamily('${f.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
+      <button class="btn btn-danger" style="padding:6px 9px;" onclick="window.deleteFamily('${f.id}')" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+    </td>
+  </tr>`).join("");
+}
+
+window.viewFamily = function(id) {
+  const f = familias.find(x => x.id === id);
+  if (!f) return;
+  familiaVisualizadaId = id;
+  document.getElementById("detalheTitulo").innerHTML = `<i class="fa-solid fa-eye"></i> ${f.nome || "Detalhes do Cadastro"}`;
+
+  const docs = Array.isArray(f.documentos_escaneados) ? f.documentos_escaneados : [];
+  const midiaHtml = `
+    <div class="detalhe-grupo">
+      <div class="detalhe-grupo-titulo">Foto do Beneficiário & Documentos Digitalizados (${docs.length})</div>
+      <div class="detalhe-foto-box">
+        ${f.foto_beneficiario
+          ? `<img src="${f.foto_beneficiario}" alt="Foto do beneficiário" class="detalhe-foto-img" />`
+          : `<div class="detalhe-foto-img" style="display:flex;align-items:center;justify-content:center;background:var(--bg-input);color:var(--text-muted);font-size:2rem;"><i class="fa-solid fa-user"></i></div>`}
+        <div>
+          <div class="k">Foto do Beneficiário</div>
+          <div class="v">${f.foto_beneficiario ? "Registrada" : "Não registrada"}</div>
+        </div>
+      </div>
+      ${docs.length ? `
+        <div class="detalhe-docs-grid">
+          ${docs.map(d => {
+            const isPdf = d.tipo === "application/pdf" || (d.data || "").startsWith("data:application/pdf");
+            const preview = isPdf
+              ? `<div class="detalhe-doc-pdf"><i class="fa-solid fa-file-pdf" style="font-size:1.6rem;"></i><span>PDF</span></div>`
+              : `<img src="${d.data}" alt="${d.nome || "Documento"}" />`;
+            return `
+              <div class="detalhe-doc-card">
+                ${preview}
+                <div class="v" style="font-size:.78rem;" title="${d.nome || ""}">${d.nome || "Documento"}</div>
+                <div class="k">${d.dataScan || ""}</div>
+              </div>`;
+          }).join("")}
+        </div>` : `<div style="padding:0 14px 12px;font-size:.82rem;color:var(--text-muted);">Nenhum documento digitalizado anexado.</div>`}
+    </div>`;
+
+  const grupos = [
+    {
+      titulo: "Identificação Pessoal",
+      campos: [
+        ["Ordem", f.ordem],
+        ["Nome", f.nome],
+        ["Sexo", f.sexo],
+        ["Data de Nascimento", fmtDate(f.dn)],
+        ["Idade", f.idade || calcularIdadePorData(f.dn)],
+        ["Cor/Etnia", f.cor],
+        ["Naturalidade", f.naturalidade]
+      ]
+    },
+    {
+      titulo: "Documentação",
+      campos: [
+        ["RG", f.rg],
+        ["CPF", f.cpf],
+        ["NIS (CadÚnico)", f.nis],
+        ["Título de Eleitor", f.titulo_eleitor],
+        ["Zona", f.zona_eleitoral],
+        ["Seção", f.secao_eleitoral],
+        ["Vota no Amazonas?", f.vota_amazonas],
+        ["Documentação", f.documentacao]
+      ]
+    },
+    {
+      titulo: "Educação",
+      campos: [
+        ["Escolaridade", f.escolaridade],
+        ["Estuda Atualmente?", f.estuda],
+        ["Crianças/Jovens Fora da Escola?", f.fora_escola],
+        ["Escola", f.escola],
+        ["Série", f.serie],
+        ["Turno", f.turno]
+      ]
+    },
+    {
+      titulo: "Composição Familiar",
+      campos: [
+        ["Nome do Pai", f.pai],
+        ["Nome da Mãe", f.mae],
+        ["Responsável Legal", f.responsavel],
+        ["Responsável Familiar", f.chefe_familia],
+        ["Total de Moradores", f.composicao],
+        ["Qtd. Crianças (0 a 12)", f.criancas],
+        ["Qtd. Idosos (60+)", f.idosos]
+      ]
+    },
+    {
+      titulo: "Contato e Endereço",
+      campos: [
+        ["Contato Principal", f.contato],
+        ["Telefone / WhatsApp Recado", f.telefone_recado],
+        ["CEP", f.cep],
+        ["Bairro / Comunidade", f.bairro],
+        ["Zona", f.zona],
+        ["Endereço", f.endereco],
+        ["Ponto de Referência", f.referencia]
+      ]
+    },
+    {
+      titulo: "Situação Socioeconômica",
+      campos: [
+        ["Renda Familiar", f.renda ? `R$ ${f.renda}` : ""],
+        ["Situação de Trabalho", f.trabalho],
+        ["Benefícios Sociais", f.beneficios],
+        ["Situação de Vulnerabilidade", f.vulnerabilidade]
+      ]
+    },
+    {
+      titulo: "Moradia e Saneamento",
+      campos: [
+        ["Tipo de Moradia", f.moradia],
+        ["Condições de Habitação", f.condicaoHab],
+        ["Abastecimento de Água", f.agua],
+        ["Energia Elétrica", f.energia],
+        ["Destino dos Dejetos", f.dejetos],
+        ["Coleta de Lixo", f.lixo]
+      ]
+    },
+    {
+      titulo: "Saúde",
+      campos: [
+        ["PcD", f.pcd],
+        ["Gestante ou Nutriz", f.gestante],
+        ["Alergia a medicamento", f.alergia],
+        ["Faz uso de medicamento", f.medicamento],
+        ["Doença/Condição", f.doenca]
+      ]
+    },
+    {
+      titulo: "Cadastro",
+      campos: [
+        ["Data de Cadastro", fmtDate(f.cadastro)],
+        ["Status", f.status || "Ativo"],
+        ["Técnico / Entrevistador", f.responsavel_cad],
+        ["Parecer Social / Demanda Principal", f.parecer]
+      ]
+    }
+  ];
+
+  document.getElementById("detalheConteudo").innerHTML = midiaHtml + grupos.map(g => `
+    <div class="detalhe-grupo">
+      <div class="detalhe-grupo-titulo">${g.titulo}</div>
+      <div class="detalhe-grid">
+        ${g.campos.map(([rotulo, valor]) => `
+          <div class="detalhe-item">
+            <div class="k">${rotulo}</div>
+            <div class="v">${valor ? String(valor) : "-"}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("modalDetalhesFamilia").classList.add("show");
+};
+
+document.getElementById("btnFecharDetalhes").onclick = () => {
+  document.getElementById("modalDetalhesFamilia").classList.remove("show");
+  familiaVisualizadaId = null;
+};
+document.getElementById("modalDetalhesFamilia").addEventListener("click", e => {
+  if (e.target.id === "modalDetalhesFamilia") {
+    document.getElementById("modalDetalhesFamilia").classList.remove("show");
+    familiaVisualizadaId = null;
+  }
+});
+document.getElementById("btnEditarDoModal").onclick = () => {
+  const id = familiaVisualizadaId;
+  document.getElementById("modalDetalhesFamilia").classList.remove("show");
+  familiaVisualizadaId = null;
+  if (id) window.editFamily(id);
+};
+
+window.editFamily = function(id) {
+  const f = familias.find(x => x.id === id);
+  if (!f) return;
+  fillForm(f);
+  document.getElementById("editId").value = id;
+  document.getElementById("formTitle").textContent = "Editando: " + f.nome;
+  document.querySelector('[data-view="familias"]').click();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.deleteFamily = async function(id) {
+  if (!confirm("Excluir permanentemente este cadastro do banco de dados?")) return;
+  try {
+    await deleteDoc(doc(db, "familias", id));
+    toast("Cadastro excluído.");
+  } catch (err) {
+    toast("Erro ao excluir: " + err.message);
+  }
+};
+
+document.getElementById("searchInput").oninput = debounce(renderFamilies, 250);
+document.getElementById("filterStatus").onchange = renderFamilies;
+document.getElementById("filterMesCadastro").onchange = renderFamilies;
+
+/* ============================================================
+   TABELA ATENDIMENTOS (CRUD FIRESTORE)
+   ============================================================ */
+function populatePessoaSelect() {
+  const sel = document.getElementById("v_pessoa");
+  if (!sel) return;
+  const atual = sel.value;
+  sel.innerHTML = '<option value="">Selecione</option>' +
+    [...familias].sort((a, b) => (a.nome || "").localeCompare(b.nome || ""))
+      .map(f => `<option value="${f.id}">${f.nome} — ${f.bairro || "sem bairro"}</option>`).join("");
+  if (atual) sel.value = atual;
+}
+
+document.getElementById("visitForm").onsubmit = async e => {
+  e.preventDefault();
+  const pid = document.getElementById("v_pessoa").value;
+  const tipo = document.getElementById("v_tipo").value;
+  if (!pid || !tipo) { toast("Selecione pessoa e tipo."); return; }
+  try {
+    await addDoc(COL_ATENDIMENTOS, {
+      pessoaId: pid,
+      tipo,
+      data: document.getElementById("v_data").value,
+      situacao: document.getElementById("v_situacao").value,
+      obs: document.getElementById("v_obs").value.trim()
+    });
+    document.getElementById("visitForm").reset();
+    document.getElementById("v_data").value = new Date().toISOString().slice(0, 10);
+    toast("Atividade registrada na nuvem!");
+  } catch (err) {
+    toast("Erro ao registrar atividade: " + err.message);
+  }
+};
+
+function renderVisits() {
+  const t = document.querySelector("#visitsTable tbody");
+  const s = [...atendimentos].sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+  if (s.length === 0) {
+    t.innerHTML = `<tr><td colspan="7" class="empty">Nenhum registro.</td></tr>`;
+    return;
+  }
+  t.innerHTML = s.map(v => {
+    const p = familias.find(f => f.id === v.pessoaId);
+    return `<tr>
+      <td>${fmtDate(v.data)}</td>
+      <td><strong>${p ? p.nome : "(excluído)"}</strong></td>
+      <td><span class="badge badge-ativo">${v.tipo || "-"}</span></td>
+      <td>${p ? p.bairro || "-" : "-"}</td>
+      <td><span class="badge ${v.situacao === "Falta" ? "badge-falta" : "badge-presente"}">${v.situacao}</span></td>
+      <td>${v.obs || "-"}</td>
+      <td><button class="btn btn-danger" style="padding:6px 9px;" onclick="window.deleteVisit('${v.id}')"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>`;
+  }).join("");
+}
+
+window.deleteVisit = async function(id) {
+  if (!confirm("Excluir este atendimento?")) return;
+  await deleteDoc(doc(db, "atendimentos", id));
+  toast("Atendimento excluído.");
+};
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+function renderDashboard() {
+  const totalP = familias.length;
+  const ativos = familias.filter(f => (f.status || "Ativo") === "Ativo").length;
+  const totalA = atendimentos.length;
+  const faltas = atendimentos.filter(v => v.situacao === "Falta").length;
+  const bairros = new Set(familias.map(f => f.bairro).filter(Boolean));
+  const visitas = atendimentos.filter(v => v.tipo === "Visita Domiciliar").length;
+  const buscas = atendimentos.filter(v => v.tipo === "Busca Ativa").length;
+  const cadastrosNovos = atendimentos.filter(v => v.tipo === "Cadastro").length;
+  const recadastros = atendimentos.filter(v => v.tipo === "Recadastro").length;
+
+  const kpis = [
+    { num: ativos, lbl: "Famílias Ativas" },
+    { num: totalP, lbl: "Total Cadastrados" },
+    { num: totalA, lbl: "Total de Atividades" },
+    { num: visitas, lbl: "Visitas Domiciliares" },
+    { num: buscas, lbl: "Buscas Ativas" },
+    { num: cadastrosNovos, lbl: "Cadastros Novos" },
+    { num: recadastros, lbl: "Recadastros" },
+    { num: faltas, lbl: "Faltas" },
+    { num: bairros.size, lbl: "Bairros Atendidos" }
+  ];
+  document.getElementById("kpiContainer").innerHTML = kpis.map(k => `<div class="kpi"><div class="num">${k.num}</div><div class="lbl">${k.lbl}</div></div>`).join("");
+
+  const sexoCount = {};
+  familias.forEach(f => { const s = f.sexo || "Não informado"; sexoCount[s] = (sexoCount[s] || 0) + 1; });
+  const totalSexo = Object.values(sexoCount).reduce((a, b) => a + b, 0);
+  const coresDonut = { Feminino: "#FFD700", Masculino: "#2563eb", "Não informado": "#64748b" };
+
+  if (totalSexo === 0) {
+    document.getElementById("sexoDonutWrap").innerHTML = '<p class="empty">Sem dados.</p>';
+  } else {
+    let acumulado = 0;
+    const gp = Object.entries(sexoCount).map(([s, c]) => {
+      const pct = (c / totalSexo) * 100;
+      const ini = acumulado;
+      const fim = acumulado + pct;
+      acumulado = fim;
+      return `${coresDonut[s] || "#888"} ${ini}% ${fim}%`;
+    }).join(", ");
+    document.getElementById("sexoDonutWrap").innerHTML = `
+      <div class="donut" style="background:conic-gradient(${gp});">
+        <div class="donut-center-label"><div class="n">${totalSexo}</div><div class="l">Total</div></div>
+      </div>
+      <div class="donut-legend">${Object.entries(sexoCount).map(([s, c]) => `<div class="item"><span class="dot" style="background:${coresDonut[s] || "#888"}"></span>${s}: <strong>${c}</strong></div>`).join("")}</div>`;
+  }
+
+  const tipoCount = {};
+  atendimentos.forEach(v => { const t = v.tipo || "Não informado"; tipoCount[t] = (tipoCount[t] || 0) + 1; });
+  const tipoEntries = Object.entries(tipoCount).sort((a, b) => b[1] - a[1]);
+  const maxTipo = Math.max(1, ...tipoEntries.map(e => e[1]));
+  document.getElementById("tipoChart").innerHTML = tipoEntries.length
+    ? tipoEntries.map(([t, c]) => `<div class="bar-row"><div class="name" title="${t}">${t}</div><div class="bar-track"><div class="bar-fill" style="width:${(c / maxTipo * 100)}%"></div></div><div class="bar-val">${c}</div></div>`).join("")
+    : '<p class="empty">Sem dados.</p>';
+
+  const bairroCount = {};
+  familias.forEach(f => { const b = f.bairro || "Não informado"; bairroCount[b] = (bairroCount[b] || 0) + 1; });
+  const bAt = Object.entries(bairroCount).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const maxB = Math.max(1, ...bAt.map(e => e[1]));
+  document.getElementById("bairroChart").innerHTML = bAt.length
+    ? bAt.map(([b, c]) => `<div class="bar-row"><div class="name" title="${b}">${b}</div><div class="bar-track"><div class="bar-fill" style="width:${(c / maxB * 100)}%;background:linear-gradient(90deg,#2563eb,#FFD700)"></div></div><div class="bar-val">${c}</div></div>`).join("")
+    : '<p class="empty">Sem dados.</p>';
+
+  const mesCount = {};
+  atendimentos.forEach(v => { if (v.data) { const m = v.data.slice(0, 7); mesCount[m] = (mesCount[m] || 0) + 1; } });
+  const mA = Object.entries(mesCount).sort((a, b) => a[0].localeCompare(b[0])).slice(-6);
+  const maxM = Math.max(1, ...mA.map(e => e[1]));
+  document.getElementById("mesChart").innerHTML = mA.length
+    ? mA.map(([m, c]) => `<div class="bar-row"><div class="name">${m}</div><div class="bar-track"><div class="bar-fill" style="width:${(c / maxM * 100)}%"></div></div><div class="bar-val">${c}</div></div>`).join("")
+    : '<p class="empty">Sem registros.</p>';
+
+  const faixas = { "0-11": 0, "12-17": 0, "18-29": 0, "30-49": 0, "50-64": 0, "65+": 0, "Não informado": 0 };
+  familias.forEach(f => {
+    const idade = parseInt(f.idade || calcularIdadePorData(f.dn));
+    if (isNaN(idade)) { faixas["Não informado"]++; return; }
+    if (idade <= 11) faixas["0-11"]++;
+    else if (idade <= 17) faixas["12-17"]++;
+    else if (idade <= 29) faixas["18-29"]++;
+    else if (idade <= 49) faixas["30-49"]++;
+    else if (idade <= 64) faixas["50-64"]++;
+    else faixas["65+"]++;
+  });
+  const faixaEntries = Object.entries(faixas).filter(([, c]) => c > 0);
+  const maxFaixa = Math.max(1, ...faixaEntries.map(e => e[1]));
+  document.getElementById("idadeChart").innerHTML = faixaEntries.length
+    ? faixaEntries.map(([f, c]) => `<div class="bar-row"><div class="name">${f} anos</div><div class="bar-track"><div class="bar-fill" style="width:${(c / maxFaixa * 100)}%"></div></div><div class="bar-val">${c}</div></div>`).join("")
+    : '<p class="empty">Sem dados.</p>';
+
+  const fList = atendimentos.filter(v => v.situacao === "Falta").sort((a, b) => (b.data || "").localeCompare(a.data || "")).slice(0, 10);
+  document.querySelector("#faltososTable tbody").innerHTML = fList.length
+    ? fList.map(v => {
+        const p = familias.find(f => f.id === v.pessoaId);
+        return `<tr><td>${p ? p.nome : "(excluído)"}</td><td>${p ? p.bairro || "-" : "-"}</td><td>${fmtDate(v.data)}</td><td><span class="badge badge-falta">Falta</span></td></tr>`;
+      }).join("")
+    : `<tr><td colspan="4" class="empty">Nenhum registro.</td></tr>`;
+}
+
+/* ============================================================
+   FINANCEIRO — CONTAS & MOVIMENTAÇÕES (FIRESTORE)
+   ============================================================ */
+function calcularSaldo(contaId) {
+  const conta = contas.find(c => c.id === contaId);
+  if (!conta) return 0;
+  let saldo = parseValorBR(conta.valorInicial);
+  movimentacoes.filter(m => m.contaId === contaId).forEach(m => {
+    const v = parseValorBR(m.valor);
+    saldo += (m.tipo === "Entrada") ? v : -v;
+  });
+  return saldo;
+}
+
+document.getElementById("contaForm").onsubmit = async e => {
+  e.preventDefault();
+  const banco = document.getElementById("c_banco").value.trim().toUpperCase();
+  try {
+    await addDoc(COL_CONTAS, {
+      projeto: document.getElementById("c_projeto").value.trim(),
+      origem: document.getElementById("c_origem").value.trim(),
+      banco,
+      agencia: document.getElementById("c_agencia").value.trim(),
+      conta: document.getElementById("c_conta").value.trim(),
+      valorInicial: document.getElementById("c_valorInicial").value
+    });
+    document.getElementById("contaForm").reset();
+    toast("Conta salva na nuvem!");
+  } catch (err) {
+    toast("Erro ao salvar conta: " + err.message);
+  }
+};
+
+function renderContas() {
+  const t = document.querySelector("#contasTable tbody");
+  if (!t) return;
+  if (contas.length === 0) {
+    t.innerHTML = `<tr><td colspan="8" class="empty">Nenhuma conta cadastrada.</td></tr>`;
+    return;
+  }
+  t.innerHTML = contas.map(c => {
+    const saldo = calcularSaldo(c.id);
+    return `<tr>
+      <td><strong>${c.projeto}</strong></td>
+      <td>${c.origem || "-"}</td>
+      <td>${c.banco || "-"}</td>
+      <td>${c.agencia || "-"}</td>
+      <td>${c.conta || "-"}</td>
+      <td>${formatBRL(c.valorInicial)}</td>
+      <td style="color:${saldo < 0 ? "var(--vermelho)" : "var(--text-accent)"};font-weight:800;">${formatBRL(saldo)}</td>
+      <td><button class="btn btn-danger" style="padding:6px 9px;" onclick="window.deleteConta('${c.id}')"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>`;
+  }).join("");
+}
+
+window.deleteConta = async function(id) {
+  if (!confirm("Excluir conta e todas as movimentações vinculadas?")) return;
+  const batch = writeBatch(db);
+  batch.delete(doc(db, "contas", id));
+  movimentacoes.filter(m => m.contaId === id).forEach(m => {
+    batch.delete(doc(db, "movimentacoes", m.id));
+  });
+  await batch.commit();
+  toast("Conta e movimentações excluídas.");
+};
+
+function populateContaSelects() {
+  const opts = '<option value="">Selecione</option>' + contas.map(c => `<option value="${c.id}">${c.projeto}${c.banco ? " — " + c.banco : ""}</option>`).join("");
+  document.getElementById("m_conta").innerHTML = opts;
+  document.getElementById("imp_conta").innerHTML = opts;
+}
+
+document.getElementById("movForm").onsubmit = async e => {
+  e.preventDefault();
+  const contaId = document.getElementById("m_conta").value;
+  if (!contaId) { toast("Selecione a conta."); return; }
+  try {
+    await addDoc(COL_MOVIMENTACOES, {
+      contaId,
+      tipo: document.getElementById("m_tipo").value,
+      destinatario: document.getElementById("m_destinatario").value.trim(),
+      valor: document.getElementById("m_valor").value,
+      data: document.getElementById("m_data").value,
+      status: document.getElementById("m_status").value,
+      descricao: document.getElementById("m_descricao").value.trim()
+    });
+    document.getElementById("movForm").reset();
+    document.getElementById("m_data").value = new Date().toISOString().slice(0, 10);
+    toast("Movimentação registrada!");
+  } catch (err) {
+    toast("Erro ao registrar: " + err.message);
+  }
+};
+
+function popularFiltrosMovimentacoes() {
+  const selBanco = document.getElementById("filterMovBanco");
+  const selMes = document.getElementById("filterMovMes");
+  if (!selBanco || !selMes) return;
+
+  const bancos = getListaBancos();
+  const bancoAtual = selBanco.value;
+  selBanco.innerHTML = '<option value="">Todos os bancos</option>' + bancos.map(b => `<option value="${b}">${b}</option>`).join("");
+  selBanco.value = bancoAtual;
+
+  const meses = [...new Set(movimentacoes.map(m => m.data ? m.data.slice(0, 7) : null).filter(Boolean))].sort().reverse();
+  const mesAtual = selMes.value;
+  selMes.innerHTML = '<option value="">Todos os meses</option>' +
+    meses.map(m => {
+      const [ano, mes] = m.split("-");
+      const nomeMes = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"][parseInt(mes) - 1] || mes;
+      return `<option value="${m}">${nomeMes}/${ano}</option>`;
+    }).join("");
+  selMes.value = mesAtual;
+}
+
+function renderMovimentacoes() {
+  const t = document.querySelector("#movTable tbody");
+  const resumo = document.getElementById("movResumo");
+  if (!t) return;
+
+  const fBanco = (document.getElementById("filterMovBanco")?.value || "").toLowerCase();
+  const fTipo = document.getElementById("filterMovTipo")?.value || "";
+  const fMes = document.getElementById("filterMovMes")?.value || "";
+  const fBusca = (document.getElementById("filterMovBusca")?.value || "").toLowerCase();
+
+  let lista = movimentacoes.map(m => {
+    const conta = contas.find(c => c.id === m.contaId);
+    return { ...m, _conta: conta, _banco: conta?.banco || "" };
+  });
+
+  if (fBanco) lista = lista.filter(m => m._banco.toLowerCase() === fBanco);
+  if (fTipo) lista = lista.filter(m => m.tipo === fTipo);
+  if (fMes) lista = lista.filter(m => (m.data || "").slice(0, 7) === fMes);
+  if (fBusca) lista = lista.filter(m =>
+    (m.destinatario || "").toLowerCase().includes(fBusca) ||
+    (m.descricao || "").toLowerCase().includes(fBusca) ||
+    (m._conta?.projeto || "").toLowerCase().includes(fBusca)
+  );
+
+  lista.sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+
+  const totalGeral = movimentacoes.length;
+  const totalFiltrado = lista.length;
+  const totalEntradas = lista.filter(m => m.tipo === "Entrada").reduce((s, m) => s + parseValorBR(m.valor), 0);
+  const totalSaidas = lista.filter(m => m.tipo === "Saída").reduce((s, m) => s + parseValorBR(m.valor), 0);
+
+  if (resumo) {
+    if (totalFiltrado === 0) resumo.textContent = "";
+    else {
+      const filtrosAtivos = (fBanco || fTipo || fMes || fBusca);
+      resumo.innerHTML = filtrosAtivos
+        ? `Mostrando <strong>${totalFiltrado}</strong> de <strong>${totalGeral}</strong> movimentações &nbsp;•&nbsp; Entradas: <strong style="color:var(--sucesso)">${formatBRL(totalEntradas)}</strong> &nbsp;•&nbsp; Saídas: <strong style="color:var(--vermelho)">${formatBRL(totalSaidas)}</strong>`
+        : `<strong>${totalGeral}</strong> movimentações &nbsp;•&nbsp; Entradas: <strong style="color:var(--sucesso)">${formatBRL(totalEntradas)}</strong> &nbsp;•&nbsp; Saídas: <strong style="color:var(--vermelho)">${formatBRL(totalSaidas)}</strong>`;
+    }
+  }
+
+  if (lista.length === 0) {
+    t.innerHTML = `<tr><td colspan="8" class="empty">Nenhuma movimentação encontrada.</td></tr>`;
+    return;
+  }
+
+  t.innerHTML = lista.map(m => {
+    const bancoNome = m._banco || "—";
+    return `<tr>
+      <td>${fmtDate(m.data)}</td>
+      <td>${m._conta ? m._conta.projeto : "(excluída)"}</td>
+      <td><span class="badge badge-ativo">${bancoNome}</span></td>
+      <td><span class="badge" style="background:${m.tipo === "Entrada" ? "var(--sucesso)" : "var(--vermelho)"}">${m.tipo}</span></td>
+      <td title="${(m.destinatario || "").replace(/"/g, '&quot;')}">${(m.destinatario || "-").slice(0, 55)}${(m.destinatario || "").length > 55 ? "…" : ""}</td>
+      <td style="font-weight:700;">${formatBRL(m.valor)}</td>
+      <td><span class="badge ${m.status === "Pendente" ? "badge-pendente" : "badge-ativo"}">${m.status}</span></td>
+      <td><button class="btn btn-danger" style="padding:6px 9px;" onclick="window.deleteMov('${m.id}')"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>`;
+  }).join("");
+}
+
+window.deleteMov = async function(id) {
+  if (!confirm("Excluir esta movimentação?")) return;
+  await deleteDoc(doc(db, "movimentacoes", id));
+  toast("Movimentação excluída.");
+};
+
+function renderFinDashboard() {
+  const totalEntradas = movimentacoes.filter(m => m.tipo === "Entrada").reduce((s, m) => s + parseValorBR(m.valor), 0);
+  const totalSaidas = movimentacoes.filter(m => m.tipo === "Saída").reduce((s, m) => s + parseValorBR(m.valor), 0);
+  const pendentes = movimentacoes.filter(m => m.status === "Pendente").length;
+  const saldoGeral = contas.reduce((s, c) => s + calcularSaldo(c.id), 0);
+  const kpis = [
+    { num: formatBRL(totalEntradas), lbl: "Total Entradas" },
+    { num: formatBRL(totalSaidas), lbl: "Total Saídas" },
+    { num: formatBRL(saldoGeral), lbl: "Saldo Geral" },
+    { num: pendentes, lbl: "Contas Pendentes" },
+    { num: contas.length, lbl: "Fomentos Ativos" }
+  ];
+  document.getElementById("finKpiContainer").innerHTML = kpis.map(k => `<div class="kpi"><div class="num" style="font-size:1.15rem;">${k.num}</div><div class="lbl">${k.lbl}</div></div>`).join("");
+
+  const mesCount = {};
+  movimentacoes.forEach(m => {
+    if (!m.data) return;
+    const mes = m.data.slice(0, 7);
+    if (!mesCount[mes]) mesCount[mes] = { entrada: 0, saida: 0 };
+    mesCount[mes][m.tipo === "Entrada" ? "entrada" : "saida"] += parseValorBR(m.valor);
+  });
+  const meses = Object.entries(mesCount).sort((a, b) => a[0].localeCompare(b[0])).slice(-6);
+  const maxV = Math.max(1, ...meses.flatMap(([, v]) => [v.entrada, v.saida]));
+  document.getElementById("finMesChart").innerHTML = meses.length
+    ? meses.map(([m, v]) => `
+      <div class="bar-row"><div class="name">${m} (Entrada)</div><div class="bar-track"><div class="bar-fill" style="width:${(v.entrada / maxV * 100)}%;background:var(--sucesso)"></div></div><div class="bar-val">${formatBRL(v.entrada)}</div></div>
+      <div class="bar-row"><div class="name">${m} (Saída)</div><div class="bar-track"><div class="bar-fill" style="width:${(v.saida / maxV * 100)}%;background:var(--vermelho)"></div></div><div class="bar-val">${formatBRL(v.saida)}</div></div>`).join("")
+    : '<p class="empty">Sem movimentações.</p>';
+}
+
+/* ============================================================
+   MODAL GERENCIAR BANCOS
+   ============================================================ */
+document.getElementById("btnGerenciarBancos").onclick = () => {
+  renderModalBancos();
+  document.getElementById("modalBancos").classList.add("show");
+};
+document.getElementById("btnFecharModalBancos").onclick = () => document.getElementById("modalBancos").classList.remove("show");
+document.getElementById("modalBancos").addEventListener("click", e => {
+  if (e.target.id === "modalBancos") document.getElementById("modalBancos").classList.remove("show");
+});
+document.getElementById("btnAddBanco").onclick = async () => {
+  const input = document.getElementById("novoBancoNome");
+  if (await adicionarBanco(input.value)) { input.value = ""; toast("Banco adicionado na nuvem!"); }
+};
+document.getElementById("novoBancoNome").addEventListener("keypress", e => {
+  if (e.key === "Enter") { e.preventDefault(); document.getElementById("btnAddBanco").click(); }
+});
+
+/* ============================================================
+   IMPORTAÇÃO CSV/XLSX (BATCH FIRESTORE)
+   ============================================================ */
+document.getElementById("btnImportExtratoCSV").onclick = () => document.getElementById("fileExtratoCSV").click();
+document.getElementById("fileExtratoCSV").onchange = async e => {
+  const contaId = document.getElementById("imp_conta").value;
+  if (!contaId) { toast("Selecione a conta de destino."); e.target.value = ""; return; }
+  const file = e.target.files[0]; if (!file) return;
+  const ext = file.name.split(".").pop().toLowerCase();
+  if (ext === "csv") {
+    const txt = await file.text();
+    await processarLinhasExtrato(txt.split(/\r?\n/).filter(l => l.trim()), contaId);
+  } else {
+    try {
+      if (!window.XLSX) await carregarScript("https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js");
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: "array" });
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_csv(sheet).split(/\r?\n/).filter(l => l.trim());
+      await processarLinhasExtrato(rows, contaId);
+    } catch (err) { toast("Erro ao ler Excel."); }
+  }
+  e.target.value = "";
+};
+
+async function processarLinhasExtrato(lines, contaId) {
+  const batch = writeBatch(db);
+  let cnt = 0;
+  lines.forEach((l, i) => {
+    if (i === 0 && /data|descri|valor|hist/i.test(l)) return;
+    const cols = l.split(/;|,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(c => c.replace(/^"|"$/g, "").trim());
+    if (cols.length < 3) return;
+    const [data, descricao, valorRaw] = cols;
+    const valor = parseValorBR(valorRaw);
+    if (!data || valor === 0) return;
+    const ref = doc(COL_MOVIMENTACOES);
+    batch.set(ref, {
+      contaId,
+      tipo: valor >= 0 ? "Entrada" : "Saída",
+      destinatario: descricao || "Importado",
+      valor: Math.abs(valor),
+      data: normalizarData(data),
+      status: "Pago",
+      descricao: "Importado automaticamente"
+    });
+    cnt++;
+  });
+  if (cnt > 0) await batch.commit();
+  toast(`${cnt} movimentação(ões) salva(s) na nuvem!`);
+}
+
+function normalizarData(d) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  const m = d.match(/^(\d{2})[\/\-](\d{2})[\/\-](\d{2,4})$/);
+  if (m) { let ano = m[3]; if (ano.length === 2) ano = "20" + ano; return `${ano}-${m[2]}-${m[1]}`; }
+  return d;
+}
+
+/* ============================================================
+   OCR PDF (CAIXA & MERCADO PAGO)
+   ============================================================ */
+let ocrWorkerGlobal = null;
+async function obterWorkerOCR() {
+  if (ocrWorkerGlobal) return ocrWorkerGlobal;
+  if (!window.Tesseract) await carregarScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+  ocrWorkerGlobal = await Tesseract.createWorker("por");
+  return ocrWorkerGlobal;
+}
+async function pdfParaImagens(buffer) {
+  if (!window.pdfjsLib) await carregarScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+  const totalPaginas = pdf.numPages;
+  const escala = totalPaginas > 15 ? 1.6 : (totalPaginas > 6 ? 2.0 : 2.5);
+  const imgs = [];
+  for (let i = 1; i <= totalPaginas; i++) {
+    try {
+      const page = await pdf.getPage(i);
+      const v = page.getViewport({ scale: escala });
+      const c = document.createElement("canvas");
+      c.width = v.width; c.height = v.height;
+      await page.render({ canvasContext: c.getContext("2d"), viewport: v }).promise;
+      imgs.push(c.toDataURL("image/png"));
+      c.width = 0; c.height = 0;
+    } catch (err) { imgs.push(null); }
+  }
+  return imgs;
+}
+
+function parseExtratoOCRTexto(textoOriginal) {
+  const amostra = textoOriginal.slice(0, 10000);
+  const temMP = /R\$\s*-?\s*\d{1,3}(?:\.\d{3})*,\d{2}/.test(amostra);
+  const temCaixa = /\d{2}\/\d{2}\/\d{4}/.test(amostra) && /\d\s*[DC]\b/i.test(amostra);
+  if (temMP && !temCaixa) return parseExtratoMercadoPago(textoOriginal);
+  return parseExtratoCaixa(textoOriginal);
+}
+
+function parseExtratoCaixa(textoOriginal) {
+  let texto = textoOriginal.replace(/\*+\s*[\d.,\-/]+\s*\*+/g, ' ').replace(/\*{2,}/g, ' ');
+  let anterior, iteracao = 0;
+  do { anterior = texto; texto = texto.replace(/(\d{1,3}),(\d{3})(?=[,.\s]|\b)/g, '$1.$2'); iteracao++; } while (texto !== anterior && iteracao < 5);
+  const linhasBrutas = texto.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+  const reData = /^(\d{2}\/\d{2}\/\d{4})\b/;
+  const reDataQualquer = /(\d{2}\/\d{2}\/\d{4})/;
+  const blocos = [];
+  let atual = null;
+  for (const linha of linhasBrutas) {
+    const mIni = reData.exec(linha);
+    if (mIni) { if (atual) blocos.push(atual); atual = { data: mIni[1], texto: linha }; }
+    else if (atual) { atual.texto += ' ' + linha; }
+    else { const mQ = reDataQualquer.exec(linha); if (mQ) atual = { data: mQ[1], texto: linha }; }
+  }
+  if (atual) blocos.push(atual);
+  const lancs = [];
+  const reComD = /\b(\d{1,3}(?:\.\d{3})*,\d{2}|\d{3,})\s*([DC])\b/gi;
+  for (const bloco of blocos) {
+    const txt = bloco.texto.replace(/[ \t]+/g, ' ').trim();
+    const semData = txt.replace(/^\d{2}\/\d{2}\/\d{4}\s*[-–]?\s*[\d:]*\s*/, '').trim();
+    if (/\b(SALDO\s*DIA|SALDO\s*ANTERIOR|S\s*A\s*L\s*D\s*O|SALDO\s*FINAL|SDO\s*ANTER|SALDO\s*ATUAL|SALDO\s*DISPON[ÍI]VEL|SALDO\s*BLOQUEADO|SALDO\s*LIMITE)\b/i.test(semData)) continue;
+    const matches = [...txt.matchAll(reComD)];
+    if (matches.length === 0) continue;
+    const primeiro = matches[0];
+    const valorStr = primeiro[1];
+    const marcador = primeiro[2];
+    const matchPos = primeiro.index;
+    const tipo = /D/i.test(marcador) ? 'Saída' : 'Entrada';
+    const valor = (valorStr.includes(',') || valorStr.includes('.')) ? parseValorBR(valorStr) : parseInt(valorStr, 10) / 100;
+    if (isNaN(valor) || valor === 0) continue;
+    let hist = txt.slice(bloco.data.length, matchPos > 0 ? matchPos : txt.length);
+    hist = hist.replace(/^\s*[-–]?\s*[\d:]*\s*/, '').replace(/\b\d{6}\b/g, '').replace(/\b\d{2}:\d{2}(:\d{2})?\b/g, '').replace(/\s{2,}/g, ' ').trim();
+    if (!hist) hist = 'Lançamento sem descrição';
+    lancs.push({ data: normalizarData(bloco.data), historico: hist, valor: Math.abs(valor), tipo });
+  }
+  return lancs;
+}
+
+function parseExtratoMercadoPago(textoOriginal) {
+  let texto = textoOriginal.replace(/(\d{2})-\s*(\d{2})-\s*(\d{4})/g, '$1-$2-$3').replace(/R\$\s*-\s+/g, 'R$ -').replace(/R\$(\d)/g, 'R$ $1');
+  let anterior, iteracao = 0;
+  do { anterior = texto; texto = texto.replace(/(\d{1,3}),(\d{3})(?=[,.\s]|\b)/g, '$1.$2'); iteracao++; } while (texto !== anterior && iteracao < 5);
+  const blocos = [];
+  const partes = texto.split(/(?=\d{2}-\d{2}-\d{4}\s)/);
+  for (const parte of partes) {
+    const m = /^(\d{2}-\d{2}-\d{4})\s+(.*)$/s.exec(parte.trim());
+    if (m) blocos.push({ data: m[1], texto: parte.trim() });
+  }
+  const lancs = [];
+  const reValorMP = /R\$\s*(-?)\s*(\d{1,3}(?:\.\d{3})*,\d{2})/g;
+  for (const bloco of blocos) {
+    const txt = bloco.texto.replace(/[ \t]+/g, ' ').trim();
+    const matches = [...txt.matchAll(reValorMP)];
+    if (matches.length === 0) continue;
+    const primeiro = matches[0];
+    const valor = parseValorBR(primeiro[2]);
+    if (isNaN(valor) || valor === 0) continue;
+    const tipo = primeiro[1] === '-' ? 'Saída' : 'Entrada';
+    let hist = txt.slice(bloco.data.length, primeiro.index).trim().replace(/\s+\d{8,}\s*$/g, '').replace(/\s{2,}/g, ' ').trim();
+    if (!hist) hist = 'Lançamento sem descrição';
+    lancs.push({ data: normalizarData(bloco.data), historico: hist, valor: Math.abs(valor), tipo });
+  }
+  return lancs;
+}
+
+function atualizarProgressoOCR(mostrar, pct, texto) {
+  const wrap = document.getElementById("ocrProgressWrap");
+  const fill = document.getElementById("ocrProgressFill");
+  const txt = document.getElementById("ocrProgressText");
+  wrap.style.display = mostrar ? "block" : "none";
+  if (typeof pct === "number") fill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+  if (texto) txt.textContent = texto;
+}
+
+document.getElementById("btnImportExtratoPDF").onclick = () => document.getElementById("fileExtratoPDF").click();
+document.getElementById("fileExtratoPDF").onchange = async e => {
+  const contaId = document.getElementById("imp_conta").value;
+  if (!contaId) { toast("Selecione a conta de destino."); e.target.value = ""; return; }
+  const file = e.target.files[0]; if (!file) return;
+  document.getElementById("ocrLancPreview").innerHTML = "";
+  atualizarProgressoOCR(true, 0, "Convertendo PDF em imagens...");
+  let worker = null;
+  try {
+    const buffer = await file.arrayBuffer();
+    const imgs = await pdfParaImagens(buffer);
+    const totalPaginas = imgs.length;
+    if (imgs.every(x => x === null)) throw new Error("Nenhuma página renderizada.");
+    worker = await obterWorkerOCR();
+    let textoCompleto = "", paginasOk = 0;
+    for (let i = 0; i < imgs.length; i++) {
+      if (!imgs[i]) continue;
+      atualizarProgressoOCR(true, Math.round((i / totalPaginas) * 100), `Página ${i + 1}/${totalPaginas} — OCR...`);
+      try {
+        const { data } = await worker.recognize(imgs[i]);
+        if (data?.text?.trim().length > 0) { textoCompleto += data.text + "\n"; paginasOk++; }
+      } catch (err) {}
+      imgs[i] = null;
+    }
+    atualizarProgressoOCR(true, 100, `OCR concluído: ${paginasOk}/${totalPaginas} páginas.`);
+    if (textoCompleto.trim().length === 0) throw new Error("Nenhum texto reconhecido.");
+    const lancamentos = parseExtratoOCRTexto(textoCompleto);
+    if (lancamentos.length === 0) { toast(`Nenhum lançamento reconhecido.`); return; }
+
+    document.getElementById("ocrLancPreview").innerHTML = `
+      <p style="font-size:.85rem;color:var(--text-muted);margin-top:12px;"><strong>${lancamentos.length} lançamento(s) identificado(s).</strong> Desmarque o que NÃO deve ser importado:</p>
+      <div class="table-wrap" style="margin-top:10px;max-height:420px;">
+        <table>
+          <thead><tr><th style="width:44px;text-align:center;"><input type="checkbox" id="chkAllLanc" checked /></th><th>Data</th><th>Histórico</th><th>Valor</th><th>Tipo</th></tr></thead>
+          <tbody>
+            ${lancamentos.map((l, i) => `<tr>
+              <td style="text-align:center;"><input type="checkbox" class="chk-lanc" data-idx="${i}" checked /></td>
+              <td>${fmtDate(l.data)}</td>
+              <td title="${l.historico.replace(/"/g, '&quot;')}">${l.historico.length > 60 ? l.historico.slice(0, 60) + "…" : l.historico}</td>
+              <td style="font-weight:700;">${formatBRL(l.valor)}</td>
+              <td><span class="badge" style="background:${l.tipo === "Entrada" ? "var(--sucesso)" : "var(--vermelho)"}">${l.tipo}</span></td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="actions" style="margin-top:14px;">
+        <button class="btn btn-primary" id="btnConfirmarImport"><i class="fa-solid fa-check"></i> Confirmar e Salvar na Nuvem</button>
+        <button class="btn btn-secondary" id="btnCancelarImport"><i class="fa-solid fa-xmark"></i> Cancelar</button>
+      </div>`;
+
+    document.getElementById("chkAllLanc").onchange = ev => document.querySelectorAll(".chk-lanc").forEach(chk => chk.checked = ev.target.checked);
+    document.getElementById("btnConfirmarImport").onclick = async () => {
+      const batch = writeBatch(db);
+      let cnt = 0;
+      document.querySelectorAll(".chk-lanc").forEach(chk => {
+        if (chk.checked) {
+          const l = lancamentos[parseInt(chk.dataset.idx)];
+          const ref = doc(COL_MOVIMENTACOES);
+          batch.set(ref, {
+            contaId, tipo: l.tipo, destinatario: l.historico,
+            valor: l.valor, data: l.data, status: "Pago",
+            descricao: "Importado via OCR do extrato PDF"
+          });
+          cnt++;
+        }
+      });
+      if (cnt > 0) await batch.commit();
+      document.getElementById("ocrLancPreview").innerHTML = `<p style="color:var(--sucesso);font-weight:700;margin-top:12px;">${cnt} movimentação(ões) salva(s) na nuvem.</p>`;
+      toast(`${cnt} movimentação(ões) importada(s)!`);
+    };
+    document.getElementById("btnCancelarImport").onclick = () => { document.getElementById("ocrLancPreview").innerHTML = ""; toast("Importação cancelada."); };
+  } catch (err) {
+    atualizarProgressoOCR(true, 0, "Erro: " + err.message);
+    toast("Erro ao processar PDF: " + err.message);
+  } finally {
+    if (worker) { try { await worker.terminate(); } catch (e) {} ocrWorkerGlobal = null; }
+  }
+  e.target.value = "";
+};
+
+/* ============================================================
+   RELATÓRIOS
+   ============================================================ */
+document.getElementById("btnGerarRelatorio").addEventListener("click", () => {
+  const de = document.getElementById("rel_de").value;
+  const ate = document.getElementById("rel_ate").value;
+  let filtrados = atendimentos;
+  if (de) filtrados = filtrados.filter(v => v.data >= de);
+  if (ate) filtrados = filtrados.filter(v => v.data <= ate);
+  const tipoCount = {};
+  filtrados.forEach(v => { const t = v.tipo || "Não informado"; tipoCount[t] = (tipoCount[t] || 0) + 1; });
+  const faltas = filtrados.filter(v => v.situacao === "Falta").length;
+  const bairrosAtendidos = new Set(filtrados.map(v => { const p = familias.find(f => f.id === v.pessoaId); return p ? p.bairro : null; }).filter(Boolean));
+  const periodoTexto = de || ate ? `Período: ${de ? fmtDate(de) : "início"} até ${ate ? fmtDate(ate) : "hoje"}` : "Período: Todos os registros";
+  document.getElementById("relatorioConteudo").innerHTML = `
+    <div class="rel-header"><svg class="logo-rel" aria-label="Instituto Mazon"><use href="#logo-mazon"/></svg><h1>Relatório de Atividades</h1><p>${periodoTexto}</p><p>Emitido em ${new Date().toLocaleDateString("pt-BR")}</p></div>
+    <div class="rel-section"><h3>Resumo Geral</h3><div class="rel-grid">
+      <div class="rel-item"><div class="n">${filtrados.length}</div><div class="l">Total de Atividades</div></div>
+      <div class="rel-item"><div class="n">${familias.length}</div><div class="l">Cadastros Totais</div></div>
+      <div class="rel-item"><div class="n">${faltas}</div><div class="l">Faltas no Período</div></div>
+      <div class="rel-item"><div class="n">${bairrosAtendidos.size}</div><div class="l">Bairros Atendidos</div></div>
+    </div></div>
+    <div class="rel-section"><h3>Atividades por Tipo</h3><table><thead><tr><th>Tipo</th><th>Qtd</th></tr></thead><tbody>${Object.entries(tipoCount).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<tr><td>${t}</td><td>${c}</td></tr>`).join("") || '<tr><td colspan="2" class="empty">Nenhum registro.</td></tr>'}</tbody></table></div>
+    <div class="rel-section"><h3>Detalhamento</h3><table><thead><tr><th>Data</th><th>Nome</th><th>Tipo</th><th>Bairro</th><th>Situação</th></tr></thead><tbody>${filtrados.sort((a, b) => (a.data || "").localeCompare(b.data || "")).map(v => { const p = familias.find(f => f.id === v.pessoaId); return `<tr><td>${fmtDate(v.data)}</td><td>${p ? p.nome : "(excluído)"}</td><td>${v.tipo || "-"}</td><td>${p ? p.bairro || "-" : "-"}</td><td>${v.situacao}</td></tr>`; }).join("") || '<tr><td colspan="5" class="empty">Nenhum registro.</td></tr>'}</tbody></table></div>`;
+  document.getElementById("relatorioOutput").style.display = "block";
+  toast("Relatório gerado!");
+});
+document.getElementById("btnImprimir").addEventListener("click", () => {
+  if (document.getElementById("relatorioOutput").style.display === "none") { toast("Gere o relatório primeiro."); return; }
+  window.print();
+});
+
+document.getElementById("btnGerarRelCadastrados").addEventListener("click", () => {
+  if (familias.length === 0) { toast("Nenhum cadastro disponível."); return; }
+  const fStatus = document.getElementById("rel_cad_status").value;
+  const fBairro = document.getElementById("rel_cad_bairro").value.trim().toLowerCase();
+
+  const filtrados = familias.filter(f => {
+    const ms = !fStatus || (f.status || "Ativo") === fStatus;
+    const mb = !fBairro || (f.bairro || "").toLowerCase().includes(fBairro);
+    return ms && mb;
+  });
+
+  const totalBase = familias.length;
+  const totalFiltro = filtrados.length;
+  const ativos = filtrados.filter(f => (f.status || "Ativo") === "Ativo").length;
+  const emAnalise = filtrados.filter(f => (f.status || "").includes("Análise")).length;
+  const prioritarios = filtrados.filter(f => (f.status || "").includes("Prioritário")).length;
+  const inativos = filtrados.filter(f => (f.status || "") === "Inativo").length;
+
+  const bairroCount = {};
+  filtrados.forEach(f => { const b = f.bairro || "Não informado"; bairroCount[b] = (bairroCount[b] || 0) + 1; });
+  const bairrosOrd = Object.entries(bairroCount).sort((a, b) => b[1] - a[1]);
+
+  const vulneraveis = filtrados.filter(f => f.vulnerabilidade && f.vulnerabilidade.trim().length > 0).length;
+  const docIncompleta = filtrados.filter(f => f.documentacao && /incompleta|n[ãa]o\s*possui/i.test(f.documentacao)).length;
+  const semAgua = filtrados.filter(f => f.agua && !/rede\s*p[úu]blica/i.test(f.agua)).length;
+  const semEnergia = filtrados.filter(f => f.energia && /n[ãa]o\s*possui|irregular/i.test(f.energia)).length;
+  const foraEscola = filtrados.filter(f => f.fora_escola === "Sim").length;
+  const comPcd = filtrados.filter(f => f.pcd && /^sim/i.test(f.pcd.trim())).length;
+  const mulheresChefes = filtrados.filter(f => f.chefe_familia === "Mulher Chefe de Família").length;
+
+  const insights = [];
+  if (bairrosOrd.length > 0 && totalFiltro > 0) {
+    const [topBairro, topQtd] = bairrosOrd[0];
+    const pctTop = ((topQtd / totalFiltro) * 100).toFixed(1);
+    insights.push(`<strong>Concentração Territorial:</strong> O bairro/localidade <em>${topBairro}</em> concentra <strong>${topQtd}</strong> cadastro(s) (${pctTop}% do recorte), indicando prioridade para ações de campo e mutirões locais.`);
+  }
+  if (prioritarios > 0 || emAnalise > 0) {
+    insights.push(`<strong>Fluxo de Atendimento:</strong> Há <strong>${prioritarios}</strong> cadastro(s) prioritário(s)/urgente(s) e <strong>${emAnalise}</strong> em análise/visita. Priorize visitas domiciliares e encaminhamentos imediatos para esses casos.`);
+  }
+  if (mulheresChefes > 0 && totalFiltro > 0) {
+    insights.push(`<strong>Chefia Feminina:</strong> <strong>${mulheresChefes}</strong> cadastro(s) (${((mulheresChefes / totalFiltro) * 100).toFixed(1)}%) possuem mulher como chefe de família — considere ações de geração de renda, creche/escola e proteção social.`);
+  }
+  if ((vulneraveis + docIncompleta + semAgua + semEnergia + foraEscola) > 0 && totalFiltro > 0) {
+    const alertas = [];
+    if (vulneraveis > 0) alertas.push(`${vulneraveis} com vulnerabilidade descrita`);
+    if (docIncompleta > 0) alertas.push(`${docIncompleta} com documentação incompleta/ausente`);
+    if (semAgua > 0) alertas.push(`${semAgua} sem água da rede pública`);
+    if (semEnergia > 0) alertas.push(`${semEnergia} sem energia regular`);
+    if (foraEscola > 0) alertas.push(`${foraEscola} com crianças/jovens fora da escola`);
+    if (comPcd > 0) alertas.push(`${comPcd} com PcD`);
+    insights.push(`<strong>Demandas e Alertas:</strong> Foram identificados registros com ${alertas.join(", ")}.`);
+  }
+  if (insights.length === 0) {
+    insights.push(`<strong>Panorama Geral:</strong> Base filtrada com <strong>${totalFiltro}</strong> cadastro(s) de um total de <strong>${totalBase}</strong> registros na nuvem.`);
+  }
+
+  document.getElementById("relatorioCadastradosOutput").innerHTML = `
+    <div class="rel-header">
+      <svg class="logo-rel"><use href="#logo-mazon"/></svg>
+      <h1>Relatório de Cadastrados e Insights</h1>
+      <p>Exibindo ${totalFiltro} de ${totalBase} cadastro(s) | Emitido em ${new Date().toLocaleDateString("pt-BR")}</p>
+    </div>
+    <div class="rel-section">
+      <h3>Quantitativo de Cadastrados</h3>
+      <div class="rel-grid">
+        <div class="rel-item"><div class="n">${totalFiltro}</div><div class="l">Cadastrados no Filtro</div></div>
+        <div class="rel-item"><div class="n">${ativos}</div><div class="l">Ativos</div></div>
+        <div class="rel-item"><div class="n">${emAnalise}</div><div class="l">Em Análise / Visita</div></div>
+        <div class="rel-item"><div class="n">${prioritarios}</div><div class="l">Prioritário / Urgente</div></div>
+        <div class="rel-item"><div class="n">${inativos}</div><div class="l">Inativos</div></div>
+        <div class="rel-item"><div class="n">${bairrosOrd.length}</div><div class="l">Bairros / Comunidades</div></div>
+      </div>
+    </div>
+    <div class="rel-section">
+      <h3>Insights Estratégicos</h3>
+      <div class="insight-list">
+        ${insights.map(ins => `<div class="insight-card">${ins}</div>`).join("")}
+      </div>
+    </div>
+    <div class="rel-section">
+      <h3>Lista de Cadastrados (${totalFiltro})</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nome</th><th>Sexo</th><th>Idade</th><th>Bairro</th><th>Contato</th><th>Status</th><th>Cadastro</th></tr></thead>
+          <tbody>
+            ${filtrados.length ? filtrados.map(f => `<tr>
+              <td><strong>${f.nome || "-"}</strong></td>
+              <td>${f.sexo || "-"}</td>
+              <td>${f.idade || calcularIdadePorData(f.dn) || "-"}</td>
+              <td>${f.bairro || "-"}</td>
+              <td>${f.contato || f.telefone_recado || "-"}</td>
+              <td>${f.status || "Ativo"}</td>
+              <td>${fmtDate(f.cadastro)}</td>
+            </tr>`).join("") : `<tr><td colspan="7" class="empty">Nenhum cadastro corresponde ao filtro.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  toast("Relatório de cadastrados e insights gerado!");
+});
+
+document.getElementById("btnImprimirCad").addEventListener("click", () => {
+  if (document.getElementById("relatorioCadastradosOutput").innerHTML.trim() === "") {
+    toast("Gere o relatório de cadastrados primeiro.");
+    return;
+  }
+  window.print();
+});
+
+document.getElementById("btnDiagnostico").addEventListener("click", () => {
+  if (familias.length === 0) { toast("Nenhum cadastro disponível."); return; }
+  const total = familias.length;
+  const sexoCount = {};
+  familias.forEach(f => { const s = f.sexo || "Não informado"; sexoCount[s] = (sexoCount[s] || 0) + 1; });
+  const faixas = { "0-11": 0, "12-17": 0, "18-29": 0, "30-49": 0, "50-64": 0, "65+": 0, "Não informado": 0 };
+  familias.forEach(f => {
+    const idade = parseInt(f.idade || calcularIdadePorData(f.dn));
+    if (isNaN(idade)) { faixas["Não informado"]++; return; }
+    if (idade <= 11) faixas["0-11"]++; else if (idade <= 17) faixas["12-17"]++; else if (idade <= 29) faixas["18-29"]++; else if (idade <= 49) faixas["30-49"]++; else if (idade <= 64) faixas["50-64"]++; else faixas["65+"]++;
+  });
+  const rendaCount = {}; familias.forEach(f => { const r = f.trabalho || "Não informado"; rendaCount[r] = (rendaCount[r] || 0) + 1; });
+  const moradiaCount = {}; familias.forEach(f => { const m = f.moradia || "Não informado"; moradiaCount[m] = (moradiaCount[m] || 0) + 1; });
+  const docCount = {}; familias.forEach(f => { const d = f.documentacao || "Não informado"; docCount[d] = (docCount[d] || 0) + 1; });
+  const vulneraveis = familias.filter(f => f.vulnerabilidade && f.vulnerabilidade.trim().length > 0).length;
+  const semAgua = familias.filter(f => f.agua && !/rede\s*p[úu]blica/i.test(f.agua)).length;
+  const semEnergia = familias.filter(f => f.energia && /n[ãa]o\s*possui/i.test(f.energia)).length;
+  const semColeta = familias.filter(f => f.lixo && /n[ãa]o\s*h[áa]\s*coleta/i.test(f.lixo)).length;
+  const documentacaoIncompleta = familias.filter(f => f.documentacao && /incompleta|n[ãa]o\s*possui/i.test(f.documentacao)).length;
+  const comAlergia = familias.filter(f => f.alergia === "Sim").length;
+  const comMedicamento = familias.filter(f => f.medicamento && !/^n[ãa]o$/i.test(f.medicamento.trim()) && f.medicamento.trim().length > 0).length;
+  const comDoenca = familias.filter(f => f.doenca && !/^n[ãa]o$/i.test(f.doenca.trim()) && f.doenca.trim().length > 0).length;
+  const comPcd = familias.filter(f => f.pcd && /^sim/i.test(f.pcd.trim())).length;
+  const foraEscola = familias.filter(f => f.fora_escola === "Sim").length;
+  const bairroCount = {}; familias.forEach(f => { const b = f.bairro || "Não informado"; bairroCount[b] = (bairroCount[b] || 0) + 1; });
+  const bairrosOrdenados = Object.entries(bairroCount).sort((a, b) => b[1] - a[1]);
+
+  function tabelaSimples(obj, colNome) {
+    return `<table><thead><tr><th>${colNome}</th><th>Qtd</th><th>%</th></tr></thead><tbody>${Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td><td>${((v / total) * 100).toFixed(1)}%</td></tr>`).join("")}</tbody></table>`;
+  }
+
+  document.getElementById("diagnosticoOutput").innerHTML = `
+    <div class="rel-header"><svg class="logo-rel"><use href="#logo-mazon"/></svg><h1>Diagnóstico Social</h1><p>Base: ${total} cadastro(s) | Emitido em ${new Date().toLocaleDateString("pt-BR")}</p></div>
+    <div class="rel-section"><h3>Indicadores de Vulnerabilidade</h3><div class="rel-grid">
+      <div class="rel-item"><div class="n">${vulneraveis}</div><div class="l">Com Vulnerabilidade</div></div>
+      <div class="rel-item"><div class="n">${semAgua}</div><div class="l">Sem Água de Rede</div></div>
+      <div class="rel-item"><div class="n">${semEnergia}</div><div class="l">Sem Energia</div></div>
+      <div class="rel-item"><div class="n">${semColeta}</div><div class="l">Sem Coleta de Lixo</div></div>
+      <div class="rel-item"><div class="n">${documentacaoIncompleta}</div><div class="l">Doc. Incompleta</div></div>
+      <div class="rel-item"><div class="n">${foraEscola}</div><div class="l">Fora da Escola</div></div>
+    </div></div>
+    <div class="rel-section"><h3>Indicadores de Saúde</h3><div class="rel-grid">
+      <div class="rel-item"><div class="n">${comPcd}</div><div class="l">Com PcD</div></div>
+      <div class="rel-item"><div class="n">${comAlergia}</div><div class="l">Com Alergia</div></div>
+      <div class="rel-item"><div class="n">${comMedicamento}</div><div class="l">Em Uso de Medicamento</div></div>
+      <div class="rel-item"><div class="n">${comDoenca}</div><div class="l">Com Doença</div></div>
+    </div></div>
+    <div class="rel-section"><h3>Distribuição por Gênero</h3>${tabelaSimples(sexoCount, "Sexo")}</div>
+    <div class="rel-section"><h3>Faixa Etária</h3>${tabelaSimples(faixas, "Faixa")}</div>
+    <div class="rel-section"><h3>Trabalho/Renda</h3>${tabelaSimples(rendaCount, "Situação")}</div>
+    <div class="rel-section"><h3>Tipo de Moradia</h3>${tabelaSimples(moradiaCount, "Moradia")}</div>
+    <div class="rel-section"><h3>Situação Documental</h3>${tabelaSimples(docCount, "Documentação")}</div>
+    <div class="rel-section"><h3>Bairros (Top 15)</h3><table><thead><tr><th>Bairro</th><th>Qtd</th><th>%</th></tr></thead><tbody>${bairrosOrdenados.slice(0, 15).map(([b, c]) => `<tr><td>${b}</td><td>${c}</td><td>${((c / total) * 100).toFixed(1)}%</td></tr>`).join("")}</tbody></table></div>`;
+  toast("Diagnóstico Social gerado!");
+});
+document.getElementById("btnImprimirDiag").addEventListener("click", () => {
+  if (document.getElementById("diagnosticoOutput").innerHTML.trim() === "") { toast("Gere o diagnóstico primeiro."); return; }
+  window.print();
+});
+
+/* ============================================================
+   IMPORT / EXPORT & LIMPEZA DE TABELAS
+   ============================================================ */
+document.getElementById("btnImport").onclick = () => document.getElementById("fileImport").click();
+document.getElementById("fileImport").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const txt = await file.text();
+  const linhas = txt.split(/\r?\n/).filter(l => l.trim());
+  if (linhas.length < 2) { toast("CSV vazio."); e.target.value = ""; return; }
+  const header = linhas[0].split(";").map(h => h.trim().toLowerCase());
+  const batch = writeBatch(db);
+  let cnt = 0;
+  for (let i = 1; i < linhas.length; i++) {
+    const valores = linhas[i].split(";");
+    const obj = {};
+    header.forEach((h, idx) => obj[h] = (valores[idx] || "").trim());
+    const registro = {};
+    fFields.forEach(f => registro[f] = obj[f.toLowerCase()] || "");
+    registro.foto_beneficiario = obj["foto_beneficiario"] || "";
+    registro.documentos_escaneados = [];
+    if (!registro.nome) continue;
+    batch.set(doc(COL_FAMILIAS), registro);
+    cnt++;
+  }
+  if (cnt > 0) await batch.commit();
+  toast(`${cnt} cadastro(s) importado(s) para a nuvem!`);
+  e.target.value = "";
+};
+
+function exportarCSV(dados, colunas, nomeArquivo) {
+  if (dados.length === 0) { toast("Nada para exportar."); return; }
+  const header = colunas.join(";");
+  const linhas = dados.map(d => colunas.map(c => String(d[c] ?? "").replace(/;/g, ",")).join(";"));
+  const csv = [header, ...linhas].join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = nomeArquivo; a.click();
+  URL.revokeObjectURL(url);
+  toast("Arquivo exportado!");
+}
+document.getElementById("btnExportFam").onclick = () => exportarCSV(familias, fFields, "mazon_familias.csv");
+document.getElementById("btnExportVis").onclick = () => exportarCSV(atendimentos, ["data", "pessoaId", "tipo", "situacao", "obs"], "mazon_atendimentos.csv");
+
+document.getElementById("btnClearAll").onclick = async () => {
+  if (!confirm("ATENÇÃO: apagará TODOS os dados de TODAS as tabelas na nuvem. Continuar?")) return;
+  if (!confirm("Confirmação final: os registros serão excluídos permanentemente do Firestore. Continuar?")) return;
+  const colecoes = [COL_FAMILIAS, COL_ATENDIMENTOS, COL_CONTAS, COL_MOVIMENTACOES];
+  for (const col of colecoes) {
+    const snap = await getDocs(col);
+    const batch = writeBatch(db);
+    snap.docs.forEach(d => batch.delete(d.ref));
+    await batch.commit();
+  }
+  toast("Todas as tabelas do banco foram limpas.");
+};
+
+/* ============================================================
+   INICIALIZAÇÃO DE MÁSCARAS E DATAS
+   ============================================================ */
+document.getElementById("f_cadastro").value = new Date().toISOString().slice(0, 10);
+document.getElementById("v_data").value = new Date().toISOString().slice(0, 10);
+document.getElementById("m_data").value = new Date().toISOString().slice(0, 10);
+aplicarMascaraMoeda(document.getElementById("c_valorInicial"));
+aplicarMascaraMoeda(document.getElementById("m_valor"));
+aplicarMascaraMoeda(document.getElementById("f_renda"));
+aplicarMascaraCPF(document.getElementById("f_cpf"));
+aplicarMascaraTitulo(document.getElementById("f_titulo_eleitor"));
+aplicarMascaraTelefone(document.getElementById("f_contato"));
+aplicarMascaraTelefone(document.getElementById("f_telefone_recado"));
+aplicarMascaraCEP(document.getElementById("f_cep"));
+
+["filterMovBanco", "filterMovTipo", "filterMovMes"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("change", renderMovimentacoes);
+});
+const buscaMov = document.getElementById("filterMovBusca");
+if (buscaMov) buscaMov.addEventListener("input", debounce(renderMovimentacoes, 250));
+</script>
+</body>
+</html>
